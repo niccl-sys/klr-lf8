@@ -1,0 +1,868 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="apple-mobile-web-app-title" content="KLR LF8"><meta name="format-detection" content="telephone=no"><title>KLR-Klausur 2 · LF 8</title><meta name="claude:search" content="Interaktives Lernprogramm für eine Berufsschul-Klausur in Kosten- und Leistungsrechnung (Lernfeld 8, Industriekaufleute). Mit Kapiteln zum Betriebsabrechnungsbogen, mehrstufigen BAB und Kostenüber- und -unterdeckung, Rechenaufgaben mit Zufallszahlen und Tipps, Karteikarten und einem Klausur-Simulator mit Uhr und Notenschlüssel. Lern-App bzw. Übungsklausur im Karteikarten- und Quiz-Stil."></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!--
+  LERNPROGRAMM-VORLAGE (abgeleitet aus dem KLR-Lernprogramm, Stand 2026-10-22)
+  Für ein neues Thema wird NUR der Block „INHALT“ im Skript unten ersetzt (const KURS = {...}).
+  Format: siehe Inhaltsformat.md im selben Ordner. Danach mit pruefen.js testen.
+  <title> oben an das neue Thema anpassen.
+-->
+<style>
+/* Layout: Lernseite mit Reiterleiste, eine Lesespalte, Karopapier-Hintergrund, Themenfarben je Block */
+:root{
+  --bg:#f3f6f5; --paper:#ffffff; --ink:#16222a; --muted:#56656d; --line:#d3dedb; --soft:#e7eeec;
+  --accent:#0b6b6a; --accent-ink:#ffffff; --accent-soft:#d6ecea;
+  --good:#1d7a3e; --good-soft:#dcf1e3; --bad:#b3261e; --bad-soft:#f8e0de; --mark:#f3d36b; --mark-soft:#fbf1cc;
+  --grid:rgba(11,107,106,.06); --shadow:0 1px 2px rgba(22,34,42,.06),0 6px 20px rgba(22,34,42,.06);
+  --hero1:#0b6b6a; --hero2:#0f4c5c; --hero-ink:#ffffff;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"Source Sans 3","Segoe UI",Arial,sans-serif; --mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1716; --paper:#16211f; --ink:#e3ece9; --muted:#9db0ab; --line:#2c3c39; --soft:#1d2a28;
+  --accent:#58c2b8; --accent-ink:#06201d; --accent-soft:#183b37;
+  --good:#6fd394; --good-soft:#163524; --bad:#ff8a80; --bad-soft:#3d1c1a; --mark:#e2c25a; --mark-soft:#3a3216;
+  --grid:rgba(88,194,184,.05); --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --hero1:#123f3c; --hero2:#16303a; --hero-ink:#e3ece9; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1716; --paper:#16211f; --ink:#e3ece9; --muted:#9db0ab; --line:#2c3c39; --soft:#1d2a28;
+  --accent:#58c2b8; --accent-ink:#06201d; --accent-soft:#183b37;
+  --good:#6fd394; --good-soft:#163524; --bad:#ff8a80; --bad-soft:#3d1c1a; --mark:#e2c25a; --mark-soft:#3a3216;
+  --grid:rgba(88,194,184,.05); --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --hero1:#123f3c; --hero2:#16303a; --hero-ink:#e3ece9; color-scheme:dark}
+*{box-sizing:border-box}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px 4px}
+.brand .mark{display:grid;place-items:center;min-width:38px;height:38px;padding:0 6px;border-radius:10px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--hero-ink);font:800 .8rem var(--display);letter-spacing:.04em}
+.brand h1{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
+.brand span.sub{color:var(--muted);font-size:.92rem}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:6px 10px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{font:600 .95rem var(--body);color:var(--muted);background:none;border:0;border-radius:99px;padding:7px 14px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+nav.tabs button:hover{background:var(--soft);color:var(--ink)}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+main{padding-block:24px 64px}
+section.view{display:grid;gap:22px}
+/* Ohne diese Regel bleibt jeder Bereich sichtbar, wenn die Datei außerhalb von claude.ai läuft (Offline-Datei, eigene Webseite) – Fehler gefunden 2026-11-30 */
+[hidden]{display:none!important}
+h2{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.15;margin:0;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:1.2rem;margin:0;text-wrap:balance}
+h4{font-size:1rem;margin:0;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+p{margin:0;max-width:68ch}
+.lead{font-size:1.08rem;color:var(--muted);max-width:66ch}
+.stack{display:grid;gap:12px;min-width:0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;min-width:0;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.fact b{display:block;font-family:var(--display);font-size:1.45rem;font-variant-numeric:tabular-nums}
+.fact small{color:var(--muted)}
+.merke{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px;display:grid;gap:6px}
+.merke b.t,.tip b.t{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.merke b.t{color:var(--accent)}
+.tip{background:var(--mark-soft);border-left:4px solid var(--mark);border-radius:6px;padding:12px 14px;display:grid;gap:6px}
+.formula{font-family:var(--mono);font-size:.95rem;background:var(--soft);border-radius:6px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+.note{font-size:.92rem;color:var(--muted)}
+ul,ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;font-size:.82rem}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 45%,transparent)}
+tr.sum td,tr.res td{font-weight:700;background:var(--mark-soft)}
+.x{font-family:var(--mono)}
+details.chap{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--tc,var(--accent));border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+details.chap>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:baseline}
+details.chap>summary::-webkit-details-marker{display:none}
+details.chap>summary:hover{background:var(--soft)}
+details.chap>summary .k{display:grid;place-items:center;min-width:2em;height:2em;border-radius:8px;background:var(--tc,var(--accent));color:#fff;font:600 .95rem var(--mono)}
+details.chap>summary .s{color:var(--muted);font-size:.9rem;margin-left:auto;white-space:nowrap}
+details.chap[open]>summary{border-bottom:1px solid var(--line)}
+details.chap .body{padding:16px 18px 20px;display:grid;gap:14px}
+details.sol{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;background:var(--soft)}
+details.sol>summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.sol[open]>summary{margin-bottom:8px}
+button.btn{font:600 .95rem var(--body);border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:8px 14px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+button.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(11,107,106,.25)}
+button.btn.ghost{background:transparent;color:var(--accent)}
+button.btn.ghost:hover{background:var(--accent-soft);box-shadow:none}
+button.btn:disabled{opacity:.5;cursor:default;transform:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.check{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent)}
+.check .nr{font-family:var(--mono);color:var(--muted);font-size:.85rem;white-space:nowrap;margin-top:3px}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.plan{display:grid;gap:8px}
+.plan div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.plan div:last-child{border-bottom:0}
+.plan b{font-family:var(--mono);font-weight:500;font-size:.92rem}
+.chip{display:inline-block;font-size:.78rem;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--soft);color:var(--muted)}
+.chip.ok{background:var(--good-soft);color:var(--good)} .chip.no{background:var(--bad-soft);color:var(--bad)}
+.tag{display:inline-block;font-size:.74rem;font-weight:700;border-radius:99px;padding:2px 9px;color:var(--tc);border:1px solid var(--tc);margin-right:4px}
+.q{font-family:var(--display);font-weight:600;font-size:1.2rem;min-height:2.4em}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.choices button{font:600 .95rem var(--body);padding:14px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:center;transition:transform .12s,border-color .12s}
+.choices button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.choices button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.choices button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.fb{min-height:1.5em}
+.fb.ok,.fb.no{padding:8px 12px;border-radius:8px}
+.fb.ok{color:var(--good);background:var(--good-soft)} .fb.no{color:var(--bad);background:var(--bad-soft)}
+.fb.ok::before{content:"✓ ";font-weight:800} .fb.no::before{content:"✗ ";font-weight:800}
+.score{font-family:var(--mono);font-size:.9rem;color:var(--muted)}
+.fields{display:grid;gap:8px}
+.field{display:grid;grid-template-columns:1fr minmax(120px,170px) 2.2em;gap:8px;align-items:center}
+.field label{font-size:.95rem}
+input.num{font:500 .95rem var(--mono);text-align:right;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%;min-width:0}
+input.num:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
+input.num.ok{border-color:var(--good);background:var(--good-soft)} input.num.no{border-color:var(--bad);background:var(--bad-soft)}
+.unit{color:var(--muted);font-size:.9rem}
+select.sel{font:600 .88rem var(--body);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);max-width:100%}
+select.sel.ok{border-color:var(--good);background:var(--good-soft)} select.sel.no{border-color:var(--bad);background:var(--bad-soft)}
+ol.hints{display:grid;gap:6px;margin:0;padding-left:1.4em}
+ol.hints:empty{display:none}
+ol.hints li{background:var(--mark-soft);border-radius:8px;padding:8px 12px}
+.wk{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wk:last-child{border-bottom:0}
+.wk .lab{min-width:0} .wk .lab small{display:block;color:var(--muted)}
+.prog{display:grid;grid-template-columns:minmax(9em,13em) 1fr auto;gap:12px;align-items:center}
+.prog .pb{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.prog .pb i{display:block;height:100%;width:0;background:var(--tc);border-radius:99px;transition:width .4s}
+.prog small{font-family:var(--mono);color:var(--muted);white-space:nowrap}
+.boxes{display:flex;gap:6px;flex-wrap:wrap}
+.flash{perspective:1200px;min-height:210px;cursor:pointer}
+.flash .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:20px;display:grid;align-content:center;gap:8px;box-shadow:var(--shadow)}
+.flash .face.front{background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px;background-position:0 64px;border-top:6px solid var(--tc,var(--accent))}
+.flash .back{transform:rotateY(180deg);background:var(--accent-soft)}
+.flash .face b{font-family:var(--display);font-size:1.6rem;line-height:1.2}
+.flash .face small{color:var(--muted)}
+.timer{font-family:var(--mono);font-size:2.2rem;font-variant-numeric:tabular-nums;padding:4px 14px;border-radius:10px;background:var(--soft)}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:26px 24px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--hero-ink);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero>*{position:relative;z-index:1;min-width:0}
+.eyebrow{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.12em;opacity:.8}
+.hero h2{font-size:clamp(1.6rem,4.5vw,2.4rem);color:var(--hero-ink);margin-top:4px}
+.hero h2 .big{font-family:var(--mono);font-weight:500;font-size:1.15em;padding:0 .1em}
+.hero p{color:var(--hero-ink);opacity:.88;margin-top:8px;max-width:58ch}
+.ring{--p:0;width:118px;height:118px;border-radius:50%;background:conic-gradient(var(--mark) calc(var(--p)*1%),rgba(255,255,255,.18) 0);display:grid;place-items:center}
+.ring>div{width:92px;height:92px;border-radius:50%;background:var(--hero2);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font:800 1.5rem var(--display);color:var(--hero-ink)} .ring small{font-size:.72rem;color:var(--hero-ink);opacity:.8}
+.ex-task,.trainer{border-top:4px solid var(--tc,var(--accent))}
+.ex-task .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pts{font-family:var(--mono);color:var(--muted);font-size:.85rem}
+fieldset.mc{border:0;padding:0;margin:0;display:grid;gap:6px;min-width:0}
+fieldset.mc legend{font-weight:600;margin-bottom:6px;padding:0}
+label.mco{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--paper)}
+label.mco:hover{border-color:var(--accent)}
+label.mco input{margin-top:4px;accent-color:var(--accent)}
+label.mco.right{border-color:var(--good);background:var(--good-soft)} label.mco.wrong{border-color:var(--bad);background:var(--bad-soft)}
+textarea.ta{font:400 .95rem var(--body);width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical}
+.selfeval{background:var(--soft);border-radius:8px;padding:10px 12px;display:grid;gap:8px}
+.corr{font-size:.86rem;color:var(--bad)}
+.ex-result{position:sticky;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:4;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--hero-ink);border-radius:14px;padding:14px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:var(--shadow)}
+.ex-result b.n{font:800 1.8rem var(--display)}
+.ex-result .btn{background:var(--paper);color:var(--accent);border-color:var(--paper)}
+@media (max-width:640px){.hero{grid-template-columns:1fr;padding:22px 18px}.ring{justify-self:start}}
+@media (max-width:560px){.field{grid-template-columns:1fr minmax(100px,140px) 1.6em}.plan div{grid-template-columns:1fr}h2{font-size:1.45rem}details.chap>summary .s{display:none}.prog{grid-template-columns:1fr auto}.prog .pb{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="themenfarben"></style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mark" id="kMark" aria-hidden="true"></span><h1 id="kTitel"></h1><span class="sub" id="kSub"></span></div>
+    <nav class="tabs" role="tablist" aria-label="Bereiche">
+      <button role="tab" data-v="start" id="t-start">Start</button>
+      <button role="tab" data-v="lernen" id="t-lernen">Lernen</button>
+      <button role="tab" data-v="ueben" id="t-ueben">Üben</button>
+      <button role="tab" data-v="karten" id="t-karten">Karteikarten</button>
+      <button role="tab" data-v="klausur" id="t-klausur">Klausur</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="view" id="v-start" role="tabpanel" aria-labelledby="t-start">
+  <div class="hero">
+    <div><div class="eyebrow" id="kInfo"></div><h2 id="cd"></h2><p id="kEinleitung"></p></div>
+    <div class="ring" id="ckRing" aria-label="Fortschritt der Checkliste"><div><span><b id="ckRingPct">0 %</b><br><small>Checkliste</small></span></div></div>
+  </div>
+  <div class="facts" id="kKacheln"></div>
+  <div class="panel" id="pPlan"><h3>Lernplan</h3><div class="plan" id="kPlan"></div></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><h3>Dein Fortschritt je Thema</h3><span class="score" id="progTotal"></span></div>
+    <p class="note">Trefferquote aus allen Trainern, Karteikarten und Klausuren.</p><div id="progress" class="stack"></div></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><h3>Deine Schwachstellen</h3><button class="btn ghost" id="wkReset">Liste leeren</button></div>
+    <p class="note">Hier sammelt das Tool, was du falsch hattest. Ein Punkt verschwindet, wenn du ihn danach mehrmals richtig hast. Gespeichert wird nur in diesem Browser.</p><div id="weakList"></div></div>
+  <div class="panel" id="pTipps"><h3>Klausur-Tipps</h3><div id="kTipps" class="stack"></div></div>
+  <div class="panel" id="pCheck"><div class="row" style="justify-content:space-between"><h3>Checkliste „Ich kann …“</h3><span class="score" id="ckCount"></span></div>
+    <div class="bar" aria-hidden="true"><i id="ckBar"></i></div><p class="note" id="kCheckHinweis"></p><div id="checklist"></div><div class="note" id="kCheckAus"></div></div>
+</section>
+
+<section class="view" id="v-lernen" role="tabpanel" aria-labelledby="t-lernen" hidden>
+  <div class="stack"><h2>Lernen</h2><p class="lead" id="kLernenLead"></p></div>
+  <div id="kapitel" class="stack"></div>
+</section>
+
+<section class="view" id="v-ueben" role="tabpanel" aria-labelledby="t-ueben" hidden>
+  <div class="stack"><h2>Üben</h2><p class="lead">Trainer, die du so oft wiederholen kannst, wie du willst. Bei Rechenaufgaben gibt es mit „Neue Zahlen“ immer eine neue Variante und mit „Tipp“ Hilfe in Stufen.</p></div>
+  <div class="panel trainer" style="--tc:var(--mark)"><div class="row" style="justify-content:space-between"><h3>Gemischtes Training</h3><span class="score" id="mixScore"></span></div>
+    <p class="note">10 Aufgaben aus allen Themen durcheinander, wie in der Klausur.</p><div id="mixBox" class="stack"></div><div class="row"><button class="btn" id="mixStart">Neue Runde starten</button></div></div>
+  <div id="quizze" class="stack"></div>
+  <div id="calcHead" class="stack"><h3>Rechenaufgaben</h3><p class="note">Beträge ohne Einheit eingeben, Tausenderpunkte und Komma sind erlaubt (z. B. <span class="x">12.500</span> oder <span class="x">14,67</span>).</p></div>
+  <div id="calc" class="stack"></div>
+</section>
+
+<section class="view" id="v-karten" role="tabpanel" aria-labelledby="t-karten" hidden>
+  <div class="stack"><h2>Karteikarten</h2><p class="lead">Vier Fächer (Leitner-System): „Kann ich“ schiebt eine Karte ein Fach weiter, „Nochmal“ zurück in Fach 1. Am besten eine Runde pro Lerntag.</p></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><span class="score" id="fcCount"></span><button class="btn ghost" id="fcReset">Alles zurücksetzen</button></div>
+    <div class="boxes" id="fcBoxes"></div>
+    <div class="flash" id="flash" tabindex="0" role="button" aria-label="Karte umdrehen"><div class="in"><div class="face front"><small id="fcCat"></small><b id="fcFront"></b><small>Tippen zum Umdrehen</small></div><div class="face back"><p id="fcBack"></p></div></div></div>
+    <div class="row"><button class="btn" id="fcKnow">Kann ich</button><button class="btn ghost" id="fcAgain">Nochmal</button><button class="btn ghost" id="fcRound" hidden>Nächste Runde starten</button></div></div>
+</section>
+
+<section class="view" id="v-klausur" role="tabpanel" aria-labelledby="t-klausur" hidden>
+  <div class="stack"><h2>Klausur schreiben</h2><p class="lead">Eine ganze Klausur unter Prüfungsbedingungen: mit Uhr, ohne Tipps. Am Ende gibt es Punkte und eine Note.</p></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><h3>Klausur-Simulator</h3><span class="timer" id="tm"></span></div>
+    <div class="grid2">
+      <div class="stack" id="exOrigBox"><b id="exOrigTitel">Original-Probeklausur</b><p class="note" id="exOrigText"></p><div><button class="btn" id="exOrig">Original schreiben</button></div></div>
+      <div class="stack"><b>Neue Übungsklausur</b><p class="note">Jedes Mal neu zusammengestellt, eine Aufgabe je Thema, mit neuen Zahlen und gemischten Aufgabenformen.</p><div><button class="btn" id="exNew">Neue Klausur erzeugen</button></div></div>
+    </div>
+    <div class="row"><button class="btn ghost" id="tmStart">Uhr starten</button><button class="btn ghost" id="tmReset">Uhr zurücksetzen</button></div>
+    <p class="note" id="exHinweis"></p></div>
+  <div id="exam" class="stack"></div>
+  <div id="kAnhang" class="stack"></div>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+/* ===== HILFEN (werden auch von Rechenaufgaben im INHALT benutzt) ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,dec=0)=>n.toLocaleString("de-DE",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ===== INHALT – nur diesen Block für ein neues Thema ersetzen (Format: Inhaltsformat.md) ===== */
+/* KLR LF 8 – 2. Klausur am 15.12.2026 (Herr Lauer). Stoff laut Kursmappe 03.11.–08.12.2026, Probeklausur für 09.12.2026. */
+const r2=v=>Math.round(v*100)/100;
+const KURS={
+ id:"klr-lf8-k2",
+ kurz:"KLR2",
+ titel:"KLR-Klausur 2 · LF 8",
+ untertitel:"BAB, mehrstufiger BAB, Normalkosten · Herr Lauer · 11IK20",
+ klausurDatum:"2026-12-15",
+ klausurInfo:"Klausur · Di 15.12.2026 · 5.–6. Std. · 60 Min.",
+ einleitung:"Für die 2. KLR-Klausur. Grundlage sind die Stundenthemen der Kursmappe seit der 1. Klausur, die Probeklausur für den 09.12.2026 und Herrn Lauers Musterlösungen (Aufgaben 488, 489, 496, 497) aus dem Moodle. Der Schwerpunkt liegt auf dem BAB: einfacher BAB mit Bestandsveränderungen, Umlage allgemeiner Kostenstellen, mehrstufiger BAB sowie Normalkosten mit Über- und Unterdeckung.",
+ kacheln:[["60 Min.","Bearbeitungszeit"],["4","Aufgaben in der Probeklausur"],["Kap. 3","mehrstufiger BAB Schritt für Schritt"]],
+ themen:[
+  {id:"grund",name:"BAB-Grundwissen",farbe:"#7b4fc9",farbeDunkel:"#b394f5"},
+  {id:"bab",name:"Einfacher BAB, HKdU, SKdU",farbe:"#3b6fd4",farbeDunkel:"#7aa2f7"},
+  {id:"mehr",name:"Mehrstufiger BAB",farbe:"#c27a12",farbeDunkel:"#f0b44c"},
+  {id:"norm",name:"Normalkosten, Über-/Unterdeckung",farbe:"#0b6b6a",farbeDunkel:"#58c2b8"}],
+ lernplan:[
+  ["Vor der Klausur","Kapitel 3 (mehrstufiger BAB) und Kapitel 4 (Über-/Unterdeckung) lesen, je eine Rechenaufgabe dazu. Danach die Original-Probeklausur im Klausur-Simulator mit Uhr (60 Min.) und Fehler nachlesen. Zum Schluss 10 Minuten Karteikarten."],
+  ["Klausurtag","Heute nichts Neues mehr lernen. Taschenrechner mitnehmen, Ergebnisse immer mit 2 Nachkommastellen."]],
+ checkliste:[
+  ["3.2","den Unterschied zwischen Istkosten und Normalkosten erklären"],
+  ["4.1","Einzelkosten und Gemeinkosten unterscheiden"],
+  ["4.2","Gemeinkosten im BAB nach Schlüsseln verteilen"],
+  ["4.3","einen einfachen BAB erstellen"],
+  ["4.4","Zuschlagssätze im BAB ermitteln"],
+  ["4.5","die im BAB ermittelten Werte interpretieren (auch: Kostenstruktur ändert sich → Zuschlagssätze?)"],
+  ["4.6","Herstellkosten der Erzeugung und des Umsatzes unterscheiden (Bestandsveränderungen)"],
+  ["4.7","einen erweiterten, mehrstufigen BAB erstellen und auswerten (allgemeine Kostenstellen, Fertigungshilfsstellen)"],
+  ["4.8","eine Kostenstellenrechnung auf Ist- und auf Normalkostenbasis durchführen"],
+  ["4.9","auf Grundlage des BAB mit Ist- und Normalkosten die Kostenüber-/-unterdeckung ermitteln"]],
+ checklisteHinweis:"Punkte aus Herrn Lauers Checkliste LF 8, die laut Kursmappe bis zum 08.12.2026 behandelt wurden und zum BAB gehören.",
+ checklisteAusgelassen:"Nicht im Programm, weil laut Kursmappe noch nicht behandelt: Kostenträgerstückrechnung/Kalkulation (5.x), Maschinenstundensatz (6.x), Teilkostenrechnung (7.x), Plankosten (8.x), Investition (9.x). Ausnahme: Die Probeklausur fragt einmal per Ankreuzen nach dem Vorteil des Maschinenstundensatzes – das steht als Karteikarte drin. Der Stoff der 1. Klausur (Abgrenzung, Ergebnistabelle, kalkulatorische Kosten) steht im alten Programm „KLR-Klausur LF 8“.",
+ tippsHtml:`<ul>
+<li><b>Ergebnisse immer mit 2 Nachkommastellen</b> – das steht auf jeder Probeklausur. Prozentsätze also z. B. 24,59 %.</li>
+<li><b>Ankreuzaufgaben:</b> „bitte nur 1 Kreuzchen“ – zwei Kreuze geben 0 Punkte. Lies jede Antwort ganz; oft ist nur ein Wort falsch (Mehrung ↔ Minderung, Über ↔ Unter).</li>
+<li><b>Berechne</b>: Rechenweg hinschreiben (Formel, Zahlen, Ergebnis mit Einheit). <b>Ermittle</b>: rechnen oder aus der Tabelle ablesen. <b>Entscheide</b>: Ergebnis klar benennen, z. B. „Bestandsmehrung“. <b>Erläutere</b>: in ganzen Sätzen mit Begründung.</li>
+<li><b>Zeit</b>: 60 Minuten für ca. 40–50 Punkte – gut 1 Minute pro Punkt. Erst die Ankreuzaufgaben, dann die Rechnungen.</li>
+<li><b>Vorzeichen</b>: Herr Lauer schreibt die Abweichung als Normal-GK − Ist-GK. Plus = Überdeckung, Minus = Unterdeckung. Immer zusätzlich das Wort hinschreiben.</li></ul>`,
+ lernenLead:"Kapitel in der Reihenfolge des Unterrichts. Kapitel 3 (mehrstufiger BAB) ist besonders ausführlich, weil das Thema neu und umfangreich ist.",
+ kapitel:[
+  {thema:"grund",titel:"1 · Wozu der BAB da ist – die Grundbegriffe",checkliste:"4.1, 4.2",html:`
+<p>Die Kostenrechnung läuft in drei Schritten: <b>Kostenarten</b> (welche Kosten?) → <b>Kostenstellen</b> (wo sind sie entstanden?) → <b>Kostenträger</b> (wofür, also für welches Produkt?).</p>
+<div class="grid2"><div class="panel"><h4>Einzelkosten</h4><p>lassen sich einem Produkt direkt zurechnen: <b>Fertigungsmaterial</b> (FM) und <b>Fertigungslöhne</b> (FL).</p></div><div class="panel"><h4>Gemeinkosten</h4><p>entstehen für viele Produkte gemeinsam (Gehälter, Energie, Abschreibungen …). Man kann sie nur über einen Umweg verteilen – genau das macht der BAB.</p></div></div>
+<h4>Der Betriebsabrechnungsbogen (BAB)</h4>
+<ol><li>Er <b>verteilt die Gemeinkosten auf die Kostenstellen</b> (direkt per Beleg oder per Schlüssel, z. B. m², kWh, Mitarbeiter).</li>
+<li>Er ermittelt <b>Zuschlagssätze</b>. Mit ihnen werden die Gemeinkosten später den Produkten zugeschlagen → <b>verursachungsgerechte Selbstkosten je Kostenträger</b>.</li>
+<li>Er dient der <b>Kostenkontrolle</b>: Welche Abteilung ist zu teuer geworden?</li></ol>
+<p><b>Kostenstellen</b> sind Abteilungen bzw. Verantwortungsbereiche (nicht Produkte, nicht Kunden!). Die vier <b>Hauptkostenstellen</b> im einfachen BAB: Material, Fertigung, Verwaltung, Vertrieb.</p>
+<div class="tbl"><table><tr><th>Kostenstelle</th><th>Zuschlagsgrundlage</th></tr>
+<tr><td>Material (MGK)</td><td>Fertigungsmaterial</td></tr>
+<tr><td>Fertigung (FGK)</td><td>Fertigungslöhne</td></tr>
+<tr><td>Verwaltung (VwGK)</td><td>Herstellkosten des Umsatzes</td></tr>
+<tr><td>Vertrieb (VtGK)</td><td>Herstellkosten des Umsatzes</td></tr></table></div>
+<div class="formula">Zuschlagssatz = Gemeinkosten der Stelle · 100 : Zuschlagsgrundlage</div>
+<div class="tip"><b class="t">Eselsbrücke</b><p>„<b>M</b>aterial zu <b>M</b>aterial, <b>F</b>ertigung zu <b>F</b>ertigungslohn, der <b>Rest</b> zu den <b>H</b>erstellkosten des Umsatzes.“ Verwaltung und Vertrieb kümmern sich um alles, was verkauft wird – deshalb HK des <i>Umsatzes</i>.</p></div>
+<div class="tip"><b class="t">Typischer Fehler</b><p>Kantine, Energieversorgung, Lehrwerkstatt sind <b>keine</b> Hauptkostenstellen. Sie arbeiten anderen Stellen zu (siehe Kapitel 3).</p></div>
+<div class="merke"><b class="t">Merke</b><p>BAB = Gemeinkosten auf Kostenstellen verteilen + Zuschlagssätze bilden. Einzelkosten (FM, FL) laufen <b>nicht</b> durch den BAB, sie sind nur die Zuschlagsgrundlagen.</p></div>`},
+
+  {thema:"bab",titel:"2 · Einfacher BAB: HKdU, SKdU, Bestandsveränderungen",checkliste:"4.3–4.6",html:`
+<h4>Das Kalkulationsschema (so in Herrn Lauers Lösungen)</h4>
+<div class="tbl"><table>
+<tr><td></td><td>Fertigungsmaterial (FM)</td></tr>
+<tr><td>+</td><td>Materialgemeinkosten (MGK)</td></tr>
+<tr class="sum"><td>=</td><td>Materialkosten</td></tr>
+<tr><td></td><td>Fertigungslöhne (FL)</td></tr>
+<tr><td>+</td><td>Fertigungsgemeinkosten (FGK)</td></tr>
+<tr class="sum"><td>=</td><td>Fertigungskosten</td></tr>
+<tr class="sum"><td>=</td><td>Herstellkosten der Produktion/Erzeugung (HKdP = Materialkosten + Fertigungskosten)</td></tr>
+<tr><td>+</td><td>Bestandsminderung (MiB)</td></tr>
+<tr><td>−</td><td>Bestandsmehrung (MeB)</td></tr>
+<tr class="sum"><td>=</td><td>Herstellkosten des Umsatzes (HKdU)</td></tr>
+<tr><td>+</td><td>Verwaltungsgemeinkosten (VwGK)</td></tr>
+<tr><td>+</td><td>Vertriebsgemeinkosten (VtGK)</td></tr>
+<tr class="res"><td>=</td><td>Selbstkosten des Umsatzes (SKdU)</td></tr></table></div>
+<h4>Bestandsveränderungen – warum?</h4>
+<p>Die HK der Produktion gelten für alles, was <b>hergestellt</b> wurde. Verkauft wird aber nicht immer genau das.</p>
+<ul><li><b>Bestandsmehrung</b> (Schlussbestand > Anfangsbestand): Ein Teil der Produktion liegt noch auf Lager und wurde nicht verkauft → <b>abziehen</b>.</li>
+<li><b>Bestandsminderung</b> (Schlussbestand < Anfangsbestand): Es wurde zusätzlich aus dem Lager verkauft, das schon früher hergestellt wurde → <b>hinzurechnen</b>.</li></ul>
+<p>Das gilt für unfertige und für fertige Erzeugnisse gleich.</p>
+<div class="tip"><b class="t">Alltagsbeispiel</b><p>Du backst 30 Brötchen, verkaufst aber nur 25 – 5 liegen im Korb (Mehrung). Die Kosten des <i>Verkauften</i> sind also kleiner als die Kosten des <i>Gebackenen</i> → abziehen.</p></div>
+<h4>Beispiel aus der Probeklausur (Aufgabe 2)</h4>
+<p>Gemeinkosten laut BAB: Material 58.000 €, Fertigung 348.000 €, Verwaltung 326.000 €, Vertrieb 88.000 €. FM 640.000 €, FL 280.000 €. Keine Bestandsveränderungen.</p>
+<div class="tbl"><table>
+<tr><td>FM</td><td class="n">640.000,00</td></tr><tr><td>+ MGK</td><td class="n">58.000,00</td></tr>
+<tr><td>FL</td><td class="n">280.000,00</td></tr><tr><td>+ FGK</td><td class="n">348.000,00</td></tr>
+<tr class="sum"><td>= HKdP = HKdU (keine BV)</td><td class="n">1.326.000,00</td></tr>
+<tr><td>+ VwGK</td><td class="n">326.000,00</td></tr><tr><td>+ VtGK</td><td class="n">88.000,00</td></tr>
+<tr class="res"><td>= SKdU</td><td class="n">1.740.000,00</td></tr></table></div>
+<p>Zuschlagssätze: MGK 58.000 · 100 : 640.000 = <b>9,06 %</b> · FGK 348.000 · 100 : 280.000 = <b>124,29 %</b> · VwGK 326.000 · 100 : 1.326.000 = <b>24,59 %</b> · VtGK 88.000 · 100 : 1.326.000 = <b>6,64 %</b>.</p>
+<div class="formula">Betriebsergebnis = Umsatzerlöse − Selbstkosten des Umsatzes = 2.200.000 − 1.740.000 = 460.000,00 €</div>
+<h4>Wenn sich die Kostenstruktur ändert (Exkurs zu Aufgabe 482)</h4>
+<p>Frage dich immer: Ändert sich der <b>Zähler</b> (Gemeinkosten der Stelle) oder der <b>Nenner</b> (Zuschlagsgrundlage)?</p>
+<div class="tbl"><table><tr><th>Situation</th><th>MGK-ZS</th><th>FGK-ZS</th><th>VwGK-/VtGK-ZS</th></tr>
+<tr><td>Fertigungslöhne steigen (z. B. +4 % Tarif)</td><td>keine Ausw.</td><td>sinkt (Nenner größer)</td><td>sinken (HKdU größer)</td></tr>
+<tr><td>Gehälter steigen (Gehälter = Gemeinkosten in allen Stellen)</td><td>steigt</td><td>steigt</td><td>steigen</td></tr>
+<tr><td>Rohstoffpreise sinken (FM kleiner)</td><td>steigt (Nenner kleiner)</td><td>keine Ausw.</td><td>steigen (HKdU kleiner)</td></tr>
+<tr><td>Rationalisierung: FL sinken, Abschreibungen in der Fertigung steigen</td><td>keine Ausw.</td><td>steigt</td><td>steigen (HKdU sinkt insgesamt)</td></tr></table></div>
+<p class="note">Das ist die übliche Lehrbuch-Lösung. Bei „Gehälter steigen“ steigt bei Verwaltung/Vertrieb streng genommen auch der Nenner ein wenig – der Zähler wächst aber stärker. Begründe in der Klausur immer mit Zähler/Nenner.</p>
+<div class="merke"><b class="t">Merke</b><p>Mehrung <b>m</b>inus, Minderung plus. Verwaltung und Vertrieb immer auf die <b>HK des Umsatzes</b> beziehen – nie auf die HK der Produktion.</p></div>`},
+
+  {thema:"mehr",titel:"3 · Mehrstufiger BAB: allgemeine Kostenstellen und Fertigungshilfsstellen",checkliste:"4.7",html:`
+<p class="note">Thema vom 10.11. und 17.11. – neu und umfangreich, deshalb Schritt für Schritt.</p>
+<h4>Warum mehr Kostenstellen?</h4>
+<p>Ein einziger Fertigungszuschlag ist ungenau, wenn die Fertigung aus sehr unterschiedlichen Bereichen besteht (teure Lackieranlage, billige Handmontage). Darum wird der BAB <b>erweitert</b> (mehr Hauptstellen) und <b>mehrstufig</b> (Stellen, die erst auf andere Stellen umgelegt werden).</p>
+<div class="tbl"><table><tr><th>Art</th><th>Was sie tut</th><th>Beispiele</th><th>Zuschlagssatz?</th></tr>
+<tr><td><b>Fertigungshauptstellen</b> (FHS)</td><td>stellen die Produkte selbst her</td><td>Dreherei, Schweißerei, Pressen, Lackieren, Montage</td><td>ja, jede eigenen FGK-Zuschlag auf ihre FL</td></tr>
+<tr><td><b>Fertigungshilfsstellen</b> (HIKS)</td><td>arbeiten <b>nur der Fertigung</b> zu</td><td>Arbeitsvorbereitung, Konstruktion, Fertigungssteuerung, Werkstattleitung</td><td>nein → werden auf die FHS umgelegt</td></tr>
+<tr><td><b>Allgemeine Kostenstellen</b> (AKS)</td><td>arbeiten <b>allen</b> Stellen zu</td><td>Energie-/Wasserversorgung, Kraftzentrale, Kantine, Fuhrpark, Werkschutz, Sozialräume</td><td>nein → werden auf alle nachgelagerten Stellen umgelegt</td></tr></table></div>
+<div class="tip"><b class="t">Eselsbrücke</b><p><b>A</b>llgemeine Stelle = für <b>A</b>lle. <b>H</b>ilfsstelle = <b>H</b>ilft nur der Fertigung.</p></div>
+<h4>Die Arbeitsschritte (Stufenleiter- oder Treppenverfahren)</h4>
+<ol><li>Gemeinkosten auf <b>alle</b> Stellen verteilen (auch auf AKS und HIKS) → Summe je Stelle.</li>
+<li><b>Allgemeine Kostenstelle(n) umlegen</b> auf alle nachgelagerten Stellen (auch auf die Hilfsstelle!) nach Schlüssel (kWh, m³, Köpfe …). Gibt es zwei AKS, wird die erste auch auf die zweite umgelegt, aber nicht zurück.</li>
+<li><b>Fertigungshilfsstelle umlegen</b> – nur auf die Fertigungshauptstellen.</li>
+<li>Jetzt stehen nur noch Hauptstellen da → <b>Stellengemeinkosten</b> (Ist).</li>
+<li><b>Zuschlagssätze</b> bilden: Material auf FM, jede FHS auf ihre eigenen FL, Verwaltung/Vertrieb auf HKdU.</li></ol>
+<p>Probe: Die Summe aller Gemeinkosten bleibt durch die Umlagen gleich – es wird nur umverteilt.</p>
+<h4>Umlage nach Schlüssel (Probeklausur, Aufgabe 3)</h4>
+<p>AKS Energie 110.000 €, Verbrauch insgesamt 800.000 kWh → 110.000 : 800.000 = 0,1375 €/kWh.</p>
+<div class="tbl"><table><tr><th></th><th>Material</th><th>Fertigung</th><th>Verwaltung</th><th>Vertrieb</th></tr>
+<tr><td>kWh</td><td class="n">180.000</td><td class="n">520.000</td><td class="n">60.000</td><td class="n">40.000</td></tr>
+<tr><td>Umlage Energie</td><td class="n">24.750,00</td><td class="n">71.500,00</td><td class="n">8.250,00</td><td class="n">5.500,00</td></tr>
+<tr><td>vorläufige Summe</td><td class="n">720.000,00</td><td class="n">2.450.000,00</td><td class="n">375.000,00</td><td class="n">425.000,00</td></tr>
+<tr class="sum"><td>Summe GK</td><td class="n">744.750,00</td><td class="n">2.521.500,00</td><td class="n">383.250,00</td><td class="n">430.500,00</td></tr></table></div>
+<p>FGK-Zuschlag bei FL 2.082.000 €: 2.521.500 · 100 : 2.082.000 = <b>121,11 %</b>.</p>
+<h4>Herrn Lauers Aufgabe 488 (Musterlösung aus dem Moodle, gekürzt)</h4>
+<div class="tbl"><table><tr><th></th><th>Wasser</th><th>Kraft</th><th>Material</th><th>F-Hilfs</th><th>A Pressen</th><th>B Lackieren</th><th>C Montieren</th><th>Verw.</th><th>Vertr.</th></tr>
+<tr><td>Summe GK</td><td class="n">96.800</td><td class="n">73.800</td><td class="n">104.600</td><td class="n">87.800</td><td class="n">160.000</td><td class="n">201.700</td><td class="n">216.700</td><td class="n">188.100</td><td class="n">181.000</td></tr>
+<tr><td>1. Umlage Wasser (3:2:3:4:2:2:2:2)</td><td class="n">→</td><td class="n">14.520</td><td class="n">9.680</td><td class="n">14.520</td><td class="n">19.360</td><td class="n">9.680</td><td class="n">9.680</td><td class="n">9.680</td><td class="n">9.680</td></tr>
+<tr><td>2. Umlage Kraft 88.320 (1:2:3:3:3:2:1)</td><td></td><td class="n">→</td><td class="n">5.888</td><td class="n">11.776</td><td class="n">17.664</td><td class="n">17.664</td><td class="n">17.664</td><td class="n">11.776</td><td class="n">5.888</td></tr>
+<tr><td>3. Umlage F-Hilfs 114.096 (1:1:2)</td><td></td><td></td><td></td><td class="n">→</td><td class="n">28.524</td><td class="n">28.524</td><td class="n">57.048</td><td></td><td></td></tr>
+<tr class="res"><td>Stellen-GK</td><td></td><td></td><td class="n">120.168</td><td></td><td class="n">225.548</td><td class="n">257.568</td><td class="n">301.092</td><td class="n">209.556</td><td class="n">196.568</td></tr></table></div>
+<p>So liest du die Tabelle: Die Wasserversorgung gibt auch an die Kraftzentrale ab (14.520 €). Die Kraftzentrale legt danach 73.800 + 14.520 = 88.320 € auf die Stellen rechts von ihr um. Die Hilfsstelle sammelt 87.800 + 14.520 + 11.776 = 114.096 € und gibt alles im Verhältnis 1 : 1 : 2 <b>nur</b> an die Fertigungshauptstellen A, B, C weiter.</p>
+<p class="note">Schlüssel teilen: Wasser 96.800 € : 20 Teile (3+2+3+4+2+2+2+2) = 4.840 € je Teil → Kraft 3 · 4.840 = 14.520 €. Kraft 88.320 € : 15 Teile = 5.888 € je Teil.</p>
+<div class="tip"><b class="t">Typische Fehler</b><p>• Hilfsstelle bei der AKS-Umlage vergessen. • Hilfsstelle auch auf Material/Verwaltung verteilen (falsch – nur auf die Fertigungshauptstellen). • Den Schlüssel nicht addieren, bevor man teilt.</p></div>
+<div class="merke"><b class="t">Merke</b><p>Reihenfolge: <b>verteilen → AKS umlegen (auf alle danach) → Hilfsstelle umlegen (nur Fertigung) → Zuschlagssätze</b>. Jede Fertigungshauptstelle hat ihren eigenen Zuschlagssatz auf ihre eigenen Fertigungslöhne.</p></div>`},
+
+  {thema:"norm",titel:"4 · Normalkosten, Kostenüberdeckung und Kostenunterdeckung",checkliste:"3.2, 4.8, 4.9",html:`
+<h4>Ist- und Normalkosten</h4>
+<div class="grid2"><div class="panel"><h4>Istkosten</h4><p>tatsächlich angefallene Kosten der abgelaufenen Periode. Stehen erst <b>nach</b> Monatsende fest → für Angebote zu spät, und sie schwanken (Energiepreis, Reparatur …).</p></div><div class="panel"><h4>Normalkosten</h4><p>Durchschnittswerte vergangener Perioden. Man kalkuliert mit festen <b>Normal-Zuschlagssätzen</b> → schnelle, gleichbleibende Preise.</p></div></div>
+<p>Nach Monatsende vergleicht man: Waren die verrechneten (Normal-)Gemeinkosten genug?</p>
+<div class="formula">Normal-Gemeinkosten = Zuschlagsgrundlage (Ist) · Normal-Zuschlagssatz</div>
+<div class="formula">Abweichung = Normal-GK − Ist-GK</div>
+<div class="tbl"><table><tr><th>Ergebnis</th><th>Bedeutung</th><th>Wirkung</th></tr>
+<tr><td><b>Normal > Ist</b> → plus</td><td><b>Kostenüberdeckung</b>: zu viel verrechnet</td><td>Betriebsergebnis ist besser als mit Normalkosten kalkuliert</td></tr>
+<tr><td><b>Normal < Ist</b> → minus</td><td><b>Kostenunterdeckung</b>: zu wenig verrechnet</td><td>Betriebsergebnis ist schlechter, Ursache suchen</td></tr></table></div>
+<div class="tip"><b class="t">Eselsbrücke</b><p>Denk an dein Handy-Guthaben: Du lädst jeden Monat 20 € auf (Normal). Verbrauchst du nur 15 € (Ist), bist du <b>überdeckt</b> (+5). Verbrauchst du 25 €, bist du <b>unterdeckt</b> (−5).</p></div>
+<h4>Wichtig: Verwaltung und Vertrieb</h4>
+<p>Die Normal-VwGK und Normal-VtGK rechnet man auf die <b>HKdU zu Normalkosten</b>, nicht auf die Ist-HKdU:</p>
+<div class="formula">HKdU (normal) = FM + Normal-MGK + FL + Normal-FGK (je Fertigungsstelle) + Minderung − Mehrung</div>
+<h4>Beispiel: Herrn Lauers Aufgabe 497 (Musterlösung)</h4>
+<p>Normal-Zuschlagssätze: Material 10 %, A 110 %, B 115 %, C 95 %, Verwaltung 11 %, Vertrieb 6 %. FM 630.000, FL A 220.000, B 160.000, C 100.000.</p>
+<div class="tbl"><table><tr><th></th><th>Material</th><th>A</th><th>B</th><th>C</th><th>Verw.</th><th>Vertr.</th></tr>
+<tr><td>Normal-GK</td><td class="n">63.000</td><td class="n">242.000</td><td class="n">184.000</td><td class="n">95.000</td><td class="n">186.340</td><td class="n">101.640</td></tr>
+<tr><td>Ist-GK (BAB 489)</td><td class="n">69.000</td><td class="n">243.000</td><td class="n">181.000</td><td class="n">96.000</td><td class="n">212.000</td><td class="n">124.000</td></tr>
+<tr class="res"><td>Abweichung</td><td class="n">−6.000</td><td class="n">−1.000</td><td class="n">+3.000</td><td class="n">−1.000</td><td class="n">−25.660</td><td class="n">−22.360</td></tr></table></div>
+<p>HKdU normal = 630.000 + 63.000 + 220.000 + 242.000 + 160.000 + 184.000 + 100.000 + 95.000 = 1.694.000 (keine BV) → Verwaltung 11 % = 186.340, Vertrieb 6 % = 101.640. Summe: <b>−53.020 € = Kostenunterdeckung</b>.</p>
+<h4>Ursachen erkennen (Probeklausur Aufgabe 4.5)</h4>
+<ul><li>Unterdeckung in einer Stelle ↔ dort sind die <b>Ist-Gemeinkosten gestiegen</b> (z. B. höhere Verpackungs-, Energie-, Reparaturkosten).</li>
+<li>Überdeckung ↔ dort sind Gemeinkosten <b>gesunken</b> bzw. niedriger als normal.</li>
+<li>Einzelkosten (FM, FL) verursachen <b>keine</b> Über-/Unterdeckung – die Abweichung betrifft nur Gemeinkosten. Gestiegene Fertigungslöhne sind deshalb nie die Erklärung.</li></ul>
+<h4>Zusatz: Betriebsergebnis (Aufgabe 498, Kostenträgerblatt)</h4>
+<div class="formula">Umsatzergebnis = Umsatzerlöse − Selbstkosten zu Normalkosten · Betriebsergebnis = Umsatzergebnis + Überdeckung − Unterdeckung</div>
+<p class="note">Laut Kursmappe wurden am 08.12. die Aufgaben 496 und 497 gemacht; das Kostenträgerblatt (498) steht im Arbeitspaket, ist aber vielleicht noch nicht besprochen.</p>
+<h4>Probeklausur Aufgabe 4 (Anlage 1, Gummiwerke Rostock) – Lösungsweg</h4>
+<ul><li>Ist-MGK-Zuschlag: 44.000 · 100 : 320.000 = <b>13,75 %</b></li>
+<li>Bestandsveränderung: HKdP (Ist) = 320.000 + 44.000 + 140.400 + 142.000 + 122.000 + 146.000 = 914.400. HKdU (Ist) = 902.400 → HKdU ist kleiner → <b>Bestandsmehrung 12.000 €</b>. (Probe Normal: 920.492 − 908.492 = 12.000.)</li>
+<li>Gesamtabweichung: Normal-GK 428.941,20 − Ist-GK 420.000 = <b>+8.941,20 € Kostenüberdeckung</b> (4.000 − 4.408 + 6.500 + 5.424,60 − 2.575,40).</li></ul>
+<div class="merke"><b class="t">Merke</b><p><b>Normal minus Ist</b>. Plus = Überdeckung (gut), Minus = Unterdeckung (schlecht). Verwaltung/Vertrieb immer auf die HKdU <i>zu Normalkosten</i>.</p></div>`}],
+
+ zuordnungen:[
+  {id:"stelle",titel:"Welche Art Kostenstelle?",thema:"mehr",hinweis:"Hauptkostenstelle, Fertigungshilfsstelle oder allgemeine Kostenstelle?",
+   optionen:[{k:"H",l:"Hauptkostenstelle"},{k:"F",l:"Fertigungshilfsstelle"},{k:"A",l:"allgemeine Kostenstelle"}],
+   items:[
+    {t:"Werkskantine",a:"A",e:"Versorgt die Mitarbeiter aller Bereiche → allgemeine Kostenstelle."},
+    {t:"Energieversorgung / Kraftzentrale",a:"A",e:"Liefert Strom an alle Stellen → allgemein."},
+    {t:"Wasserversorgung",a:"A",e:"Für alle Stellen → allgemein."},
+    {t:"Fuhrpark (Werksfahrzeuge für alle Abteilungen)",a:"A",e:"Dient allen Bereichen → allgemein."},
+    {t:"Werkschutz / Pförtner",a:"A",e:"Schützt das ganze Werk → allgemein."},
+    {t:"Arbeitsvorbereitung",a:"F",e:"Plant nur die Fertigung → Fertigungshilfsstelle."},
+    {t:"Konstruktionsbüro",a:"F",e:"Arbeitet nur der Fertigung zu → Fertigungshilfsstelle."},
+    {t:"Fertigungssteuerung / Werkstattleitung",a:"F",e:"Steuert nur die Fertigung → Fertigungshilfsstelle."},
+    {t:"Dreherei",a:"H",e:"Stellt Produkte selbst her → Fertigungshauptstelle."},
+    {t:"Lackiererei",a:"H",e:"Bearbeitet die Produkte direkt → Fertigungshauptstelle."},
+    {t:"Montage",a:"H",e:"Baut die Produkte zusammen → Fertigungshauptstelle."},
+    {t:"Materialstelle (Einkauf, Lager)",a:"H",e:"Eine der vier Hauptkostenstellen."},
+    {t:"Verwaltung",a:"H",e:"Hauptkostenstelle, Zuschlag auf HKdU."},
+    {t:"Vertrieb",a:"H",e:"Hauptkostenstelle, Zuschlag auf HKdU."}]},
+  {id:"kart",titel:"Kostenart → Kostenstelle",thema:"grund",hinweis:"In welcher Kostenstelle entstehen diese Gemeinkosten? (Stil Probeklausur Aufgabe 4.1)",
+   optionen:[{k:"M",l:"Material"},{k:"FH",l:"Fertigungshauptstelle"},{k:"FHi",l:"Fertigungshilfsstelle"},{k:"A",l:"allgemeine Kostenstelle"},{k:"VW",l:"Verwaltung"},{k:"VT",l:"Vertrieb"}],
+   items:[
+    {t:"Abschreibungen für eine Spritzgussmaschine",a:"FH",e:"Maschine in der Produktion → Fertigungshauptstelle."},
+    {t:"Miete für die Werkskantine",a:"A",e:"Kantine = allgemeine Kostenstelle."},
+    {t:"Gehalt des Vertriebsleiters",a:"VT",e:"Vertrieb."},
+    {t:"Energiekosten für den Lagerraum der Warenannahme",a:"M",e:"Warenannahme/Lager gehört zur Materialstelle."},
+    {t:"Verpackungskosten für den Versand",a:"VT",e:"Versand = Vertrieb."},
+    {t:"Abschreibungen für ein Kopiergerät der Versandabteilung",a:"VT",e:"Versandabteilung = Vertrieb."},
+    {t:"Gehalt der Geschäftsführerin",a:"VW",e:"Unternehmensleitung = Verwaltung."},
+    {t:"Lizenz für die Buchhaltungssoftware",a:"VW",e:"Buchhaltung = Verwaltung."},
+    {t:"Hilfslohn eines Lagerarbeiters im Rohstofflager",a:"M",e:"Rohstofflager = Materialstelle."},
+    {t:"Gehalt eines Mitarbeiters der Arbeitsvorbereitung",a:"FHi",e:"Arbeitsvorbereitung = Fertigungshilfsstelle."},
+    {t:"Wartung einer CNC-Fräse",a:"FH",e:"Produktionsmaschine → Fertigungshauptstelle."},
+    {t:"Kosten der Werksfeuerwehr",a:"A",e:"Für das ganze Werk → allgemeine Kostenstelle."},
+    {t:"Anzeige in einer Fachzeitschrift",a:"VT",e:"Werbung = Vertrieb."},
+    {t:"Prüfung eingehender Rohstoffe",a:"M",e:"Wareneingangsprüfung = Materialstelle."}]},
+  {id:"deck",titel:"Über- oder Unterdeckung?",thema:"norm",hinweis:"Normal-GK − Ist-GK: plus = Überdeckung, minus = Unterdeckung.",
+   optionen:[{k:"U",l:"Kostenüberdeckung"},{k:"D",l:"Kostenunterdeckung"}],
+   items:[
+    {t:"Material: Normal-GK 48.000 €, Ist-GK 44.000 €",a:"U",e:"48.000 − 44.000 = +4.000 → Überdeckung."},
+    {t:"Fertigung I: Normal-GK 137.592 €, Ist-GK 142.000 €",a:"D",e:"137.592 − 142.000 = −4.408 → Unterdeckung."},
+    {t:"Vertrieb: Normal-GK 45.424,60 €, Ist-GK 48.000 €",a:"D",e:"−2.575,40 → Unterdeckung."},
+    {t:"Verwaltung: Normal-GK 45.424,60 €, Ist-GK 40.000 €",a:"U",e:"+5.424,60 → Überdeckung."},
+    {t:"Die Energiepreise in der Fertigung sind stark gestiegen.",a:"D",e:"Ist-GK steigen über die Normal-GK → Unterdeckung."},
+    {t:"Ein Sparprogramm senkt die Büromaterialkosten der Verwaltung deutlich.",a:"U",e:"Ist-GK sinken unter Normal → Überdeckung."},
+    {t:"Der Ist-Zuschlagssatz ist höher als der Normal-Zuschlagssatz.",a:"D",e:"Ist-GK > Normal-GK bei gleicher Grundlage → Unterdeckung."},
+    {t:"Der Ist-Zuschlagssatz ist niedriger als der Normal-Zuschlagssatz.",a:"U",e:"Es wurde mehr verrechnet als angefallen → Überdeckung."},
+    {t:"Gestiegene Verpackungskosten im Vertrieb",a:"D",e:"Ist-VtGK steigen → Unterdeckung im Vertrieb."},
+    {t:"Eine teure Reparatur an einer Maschine in Fertigungsstelle II",a:"D",e:"Höhere Ist-FGK → Unterdeckung."}]},
+  {id:"bv",titel:"Bestandsveränderung: abziehen oder hinzurechnen?",thema:"bab",hinweis:"Was passiert auf dem Weg von den HK der Produktion zu den HK des Umsatzes?",
+   optionen:[{k:"AB",l:"Mehrung → abziehen"},{k:"HI",l:"Minderung → hinzurechnen"}],
+   items:[
+    {t:"Fertige Erzeugnisse: AB 40.000 €, SB 55.000 €",a:"AB",e:"SB > AB = Mehrung 15.000 → abziehen."},
+    {t:"Fertige Erzeugnisse: AB 70.000 €, SB 52.000 €",a:"HI",e:"SB < AB = Minderung 18.000 → hinzurechnen."},
+    {t:"Unfertige Erzeugnisse: AB 12.000 €, SB 9.000 €",a:"HI",e:"Minderung 3.000 → hinzurechnen."},
+    {t:"Unfertige Erzeugnisse: AB 8.000 €, SB 14.500 €",a:"AB",e:"Mehrung 6.500 → abziehen."},
+    {t:"Es wurde mehr produziert als verkauft.",a:"AB",e:"Rest liegt auf Lager → Mehrung → abziehen."},
+    {t:"Es wurde mehr verkauft als produziert (Lager wurde geleert).",a:"HI",e:"Lagerabbau = Minderung → hinzurechnen."},
+    {t:"HK der Produktion 914.400 €, HK des Umsatzes 902.400 €",a:"AB",e:"HKdU kleiner → es wurde 12.000 abgezogen → Mehrung."},
+    {t:"HK der Produktion 500.000 €, HK des Umsatzes 520.000 €",a:"HI",e:"HKdU größer → 20.000 hinzugerechnet → Minderung."}]},
+  {id:"struk",titel:"Kostenstruktur ändert sich – was macht der Zuschlagssatz?",thema:"bab",hinweis:"Zähler (Gemeinkosten) oder Nenner (Grundlage) verändert?",
+   optionen:[{k:"S",l:"steigt"},{k:"F",l:"sinkt"},{k:"K",l:"keine Auswirkung"}],
+   items:[
+    {t:"Fertigungslöhne +4 % → FGK-Zuschlagssatz",a:"F",e:"Nenner (FL) größer, FGK gleich → sinkt."},
+    {t:"Fertigungslöhne +4 % → MGK-Zuschlagssatz",a:"K",e:"FL betreffen den Material-Zuschlag nicht."},
+    {t:"Fertigungslöhne +4 % → Verwaltungs-Zuschlagssatz",a:"F",e:"HKdU wird größer (Nenner) → sinkt."},
+    {t:"Rohstoffpreise −8 % → MGK-Zuschlagssatz",a:"S",e:"Nenner FM kleiner, MGK gleich → steigt."},
+    {t:"Rohstoffpreise −8 % → FGK-Zuschlagssatz",a:"K",e:"FM hat mit dem Fertigungszuschlag nichts zu tun."},
+    {t:"Rohstoffpreise −8 % → Vertriebs-Zuschlagssatz",a:"S",e:"HKdU kleiner → steigt."},
+    {t:"Gehälter +4 % → MGK-Zuschlagssatz",a:"S",e:"Gehälter sind Gemeinkosten → Zähler größer → steigt."},
+    {t:"Rationalisierung: FL −72.000 €, kalk. Abschreibungen der Fertigung +15.000 € → FGK-Zuschlagssatz",a:"S",e:"Zähler größer, Nenner kleiner → steigt."},
+    {t:"Rationalisierung (wie oben) → MGK-Zuschlagssatz",a:"K",e:"Material ist nicht betroffen."}]}],
+
+ mc:[
+  {id:"g1",thema:"grund",frage:"Welche Hauptfunktion erfüllt der Betriebsabrechnungsbogen?",antworten:["Verteilung der Gemeinkosten auf Kostenstellen","Ermittlung des Jahresüberschusses","Ermittlung der liquiden Mittel","Berechnung der Umsatzsteuer"]},
+  {id:"g2",thema:"grund",frage:"Was sind Kostenstellen im BAB?",antworten:["Verschiedene Abteilungen bzw. Verantwortungsbereiche eines Unternehmens","Verschiedene Kundengruppen eines Unternehmens","Verschiedene Produktgruppen eines Unternehmens","Fixkosten der Geschäftsleitung"]},
+  {id:"g3",thema:"grund",frage:"Auf welche Bezugsgröße werden die Vertriebsgemeinkosten meistens verrechnet?",antworten:["Herstellkosten des Umsatzes","Fertigungsmaterial","Fertigungslöhne","Selbstkosten des Umsatzes"]},
+  {id:"g4",thema:"grund",frage:"Warum werden im BAB Zuschlagssätze berechnet?",antworten:["Um die Gemeinkosten den Kostenträgern verursachungsgerecht zuzurechnen (Selbstkosten je Produkt)","Um die Materialeinzelkosten zu bestimmen","Um Bestandsveränderungen zu ermitteln","Um die Umsatzsteuer-Zahllast zu ermitteln"]},
+  {id:"g5",thema:"grund",frage:"Welche Kosten sind Einzelkosten?",antworten:["Fertigungsmaterial und Fertigungslöhne","Gehälter und Sozialabgaben","Abschreibungen und Energie","Hilfslöhne und Instandhaltung"]},
+  {id:"g6",thema:"grund",frage:"Welche Kostenstelle gehört üblicherweise zu den Hauptkostenstellen?",antworten:["Vertrieb","Kantine","Energieversorgung","Arbeitsvorbereitung"]},
+  {id:"b1",thema:"bab",frage:"Welche Aussage zu den Herstellkosten des Umsatzes ist richtig?",antworten:["Bestandsmehrungen an fertigen Erzeugnissen werden von den Herstellkosten der Produktion abgezogen.","Bestandsminderungen werden von den Herstellkosten der Produktion abgezogen.","Die HKdU sind die Zuschlagsgrundlage im Materialbereich.","Bestandsveränderungen werden nie berücksichtigt."]},
+  {id:"b2",thema:"bab",frage:"Die Fertigungslöhne steigen, alle Gemeinkosten bleiben gleich. Was passiert mit dem FGK-Zuschlagssatz?",antworten:["Er sinkt.","Er steigt.","Er bleibt gleich.","Er wird negativ."]},
+  {id:"b3",thema:"bab",frage:"HK der Produktion 800.000 €, Bestandsminderung fertige Erzeugnisse 20.000 €. Wie hoch sind die HKdU?",antworten:["820.000 €","780.000 €","800.000 €","840.000 €"]},
+  {id:"m1",thema:"mehr",frage:"Was beschreibt der Begriff „innerbetriebliche Leistungsverrechnung“?",antworten:["Die Umlage der Gemeinkosten einer allgemeinen Kostenstelle auf die nachgelagerten Kostenstellen","Die Bildung eines Verwaltungsgemeinkostenzuschlagssatzes","Die Ermittlung einer Kostenüberdeckung","Die Ermittlung von Bestandsveränderungen"]},
+  {id:"m2",thema:"mehr",frage:"Auf welche Kostenstellen wird eine Fertigungshilfsstelle umgelegt?",antworten:["Nur auf die Fertigungshauptstellen","Auf alle Kostenstellen","Nur auf Verwaltung und Vertrieb","Auf die allgemeinen Kostenstellen"]},
+  {id:"m3",thema:"mehr",frage:"Warum richtet man mehrere Fertigungshauptstellen ein?",antworten:["Damit jede Fertigungsstelle einen eigenen, genaueren Zuschlagssatz bekommt","Damit weniger Gemeinkosten entstehen","Damit die Einzelkosten sinken","Weil das Handelsgesetzbuch es vorschreibt"]},
+  {id:"m4",thema:"mehr",frage:"Welche Reihenfolge ist im mehrstufigen BAB richtig?",antworten:["Gemeinkosten verteilen → allgemeine Kostenstelle umlegen → Hilfsstelle umlegen → Zuschlagssätze","Zuschlagssätze → Gemeinkosten verteilen → Umlagen","Hilfsstelle umlegen → allgemeine Kostenstelle umlegen → verteilen","Gemeinkosten verteilen → Zuschlagssätze → allgemeine Kostenstelle umlegen"]},
+  {id:"m5",thema:"mehr",frage:"Wie verändert sich die Summe aller Gemeinkosten durch die Umlagen im BAB?",antworten:["Gar nicht – sie wird nur umverteilt.","Sie steigt um die Umlagebeträge.","Sie sinkt um die Umlagebeträge.","Sie verdoppelt sich."]},
+  {id:"n1",thema:"norm",frage:"Wann liegt eine Kostenüberdeckung vor?",antworten:["Wenn die verrechneten Normal-Gemeinkosten höher sind als die Ist-Gemeinkosten","Wenn die Ist-Gemeinkosten höher sind als die Normal-Gemeinkosten","Wenn die Einzelkosten gestiegen sind","Wenn die Bestände zugenommen haben"]},
+  {id:"n2",thema:"norm",frage:"Welche Schlussfolgerung ist richtig?",antworten:["Gestiegene Verpackungskosten können der Grund für eine Kostenunterdeckung im Vertrieb sein.","Gestiegene Fertigungslöhne können der Grund für eine Kostenunterdeckung in der Fertigung sein.","Gesunkene Kosten können eine Kostenunterdeckung verursachen.","Eine Abweichung bei den Einzelkosten führt zu einer Kostenunterdeckung."]},
+  {id:"n3",thema:"norm",frage:"Warum arbeiten Unternehmen mit Normalkosten?",antworten:["Weil die Istkosten erst nach der Periode feststehen und schwanken – mit Normalkosten kann man sofort und gleichbleibend kalkulieren","Weil Normalkosten immer niedriger sind","Weil das Finanzamt Normalkosten verlangt","Weil Normalkosten die Einzelkosten ersetzen"]},
+  {id:"n4",thema:"norm",frage:"Worauf werden die Normal-Verwaltungsgemeinkosten berechnet?",antworten:["Auf die Herstellkosten des Umsatzes zu Normalkosten","Auf die Herstellkosten des Umsatzes zu Istkosten","Auf die Fertigungslöhne","Auf die Selbstkosten"]},
+  {id:"n5",thema:"norm",frage:"Umsatzergebnis 50.000 €, Kostenunterdeckung 8.000 €. Wie hoch ist das Betriebsergebnis?",antworten:["42.000 €","58.000 €","50.000 €","8.000 €"]}],
+
+ texte:[
+  {id:"t_stellen",thema:"mehr",frage:"Erläutere und begründe die Einrichtung von Fertigungshauptstellen, Fertigungshilfsstellen und allgemeinen Kostenstellen. Nenne je ein Beispiel.",punkte:6,muster:`<ul><li><b>Fertigungshauptstellen</b> stellen die Erzeugnisse selbst her (z. B. Dreherei, Montage). Mehrere FHS, weil die Fertigungsbereiche unterschiedlich kostenintensiv sind → je eigener Zuschlagssatz, genauere Kalkulation.</li><li><b>Fertigungshilfsstellen</b> arbeiten nur der Fertigung zu (z. B. Arbeitsvorbereitung). Eigene Stelle, damit ihre Kosten erfasst und verursachungsgerecht auf die FHS umgelegt werden können.</li><li><b>Allgemeine Kostenstellen</b> erbringen Leistungen für alle Stellen (z. B. Kantine, Energieversorgung). Ihre Kosten werden nach Schlüssel auf alle nachgelagerten Stellen umgelegt.</li></ul><p class="note">Je Stelle 1 Punkt Erklärung/Begründung + 1 Punkt Beispiel.</p>`},
+  {id:"t_ist",thema:"norm",frage:"Erläutere den Unterschied zwischen Ist- und Normalkosten und erkläre, wann eine Kostenüber- bzw. -unterdeckung entsteht.",punkte:4,muster:`<p><b>Istkosten</b> sind die tatsächlich angefallenen Kosten einer Periode; sie stehen erst nachträglich fest und schwanken. <b>Normalkosten</b> sind Durchschnittswerte vergangener Perioden; mit Normal-Zuschlagssätzen kann sofort und gleichmäßig kalkuliert werden (2 P.).</p><p>Sind die verrechneten Normal-GK höher als die Ist-GK, liegt eine <b>Überdeckung</b> vor; sind sie niedriger, eine <b>Unterdeckung</b> (2 P.).</p>`},
+  {id:"t_schritte",thema:"mehr",frage:"Nenne die Arbeitsschritte zur Erstellung eines erweiterten, mehrstufigen BAB in der richtigen Reihenfolge.",punkte:5,muster:`<ol><li>Gemeinkosten auf alle Kostenstellen verteilen (direkt oder per Schlüssel), Summen bilden</li><li>Allgemeine Kostenstelle(n) auf die nachgelagerten Stellen umlegen</li><li>Fertigungshilfsstelle(n) auf die Fertigungshauptstellen umlegen</li><li>Stellengemeinkosten der Hauptstellen ermitteln</li><li>Zuschlagssätze berechnen (MGK auf FM, FGK je FHS auf deren FL, VwGK/VtGK auf HKdU)</li></ol><p class="note">Je Schritt 1 Punkt.</p>`},
+  {id:"t_bv",thema:"bab",frage:"Erkläre, warum bei der Berechnung der Herstellkosten des Umsatzes Bestandsveränderungen berücksichtigt werden.",punkte:3,muster:`<p>Die HK der Produktion betreffen alle hergestellten Erzeugnisse, die HKdU nur die verkauften (1 P.). Bei einer <b>Mehrung</b> wurde ein Teil nicht verkauft, sondern eingelagert → abziehen (1 P.). Bei einer <b>Minderung</b> wurde zusätzlich aus dem Lager verkauft → hinzurechnen (1 P.).</p>`}],
+
+ rechnen:[
+  {id:"bab1",thema:"bab",titel:"Einfacher BAB: HKdU, Zuschlagssätze, SKdU, Betriebsergebnis",
+   tipps:["Schema: FM + MGK + FL + FGK = HK der Produktion.","Mehrung abziehen, Minderung hinzurechnen → HKdU. Unfertige und fertige Erzeugnisse beide berücksichtigen.","MGK auf FM, FGK auf FL, VwGK und VtGK auf HKdU. Prozent auf 2 Stellen runden.","SKdU = HKdU + VwGK + VtGK; Betriebsergebnis = Umsatzerlöse − SKdU."],
+   erzeuge(){const fm=rnd(30,80)*10000,mgk=Math.round(fm*rnd(5,15)/100/100)*100+rnd(0,9)*100,fl=rnd(15,40)*10000,fgk=Math.round(fl*rnd(80,180)/100/100)*100+rnd(0,9)*100;
+    const hkp=fm+mgk+fl+fgk,ue=pick([-1,1])*rnd(1,5)*2000,fe=pick([-1,1])*rnd(1,8)*2500,hku=hkp-ue-fe;
+    const vw=Math.round(hku*rnd(8,16)/100/100)*100,vt=Math.round(hku*rnd(4,9)/100/100)*100,sk=hku+vw+vt,ums=Math.round(sk*(1+rnd(-4,12)/100)/1000)*1000;
+    const bvt=(n,w)=>`${n<0?"Bestandsminderung":"Bestandsmehrung"} an ${w} Erzeugnissen ${fmt(Math.abs(n))} €`;
+    return {frage:`Ein BAB weist folgende Gemeinkosten aus: Material ${fmt(mgk)} €, Fertigung ${fmt(fgk)} €, Verwaltung ${fmt(vw)} €, Vertrieb ${fmt(vt)} €. Fertigungsmaterial ${fmt(fm)} €, Fertigungslöhne ${fmt(fl)} €. ${bvt(ue,"unfertigen")}, ${bvt(fe,"fertigen")}. Umsatzerlöse ${fmt(ums)} €. Zuschlagssätze auf 2 Nachkommastellen runden.`,
+     felder:[{l:"HK der Produktion",a:hkp,u:"€",d:2},{l:"HK des Umsatzes",a:hku,u:"€",d:2},{l:"MGK-Zuschlagssatz",a:r2(mgk/fm*100),u:"%",d:2},{l:"FGK-Zuschlagssatz",a:r2(fgk/fl*100),u:"%",d:2},{l:"VwGK-Zuschlagssatz",a:r2(vw/hku*100),u:"%",d:2},{l:"VtGK-Zuschlagssatz",a:r2(vt/hku*100),u:"%",d:2},{l:"Selbstkosten des Umsatzes",a:sk,u:"€",d:2},{l:"Betriebsergebnis (Verlust negativ)",a:ums-sk,u:"€",d:2}],
+     weg:`HKdP = ${fmt(fm)} + ${fmt(mgk)} + ${fmt(fl)} + ${fmt(fgk)} = ${fmt(hkp,2)} €<br>HKdU = ${fmt(hkp)} ${ue>0?"− "+fmt(ue):"+ "+fmt(-ue)} ${fe>0?"− "+fmt(fe):"+ "+fmt(-fe)} = ${fmt(hku,2)} €<br>MGK ${fmt(mgk)} · 100 : ${fmt(fm)} = ${fmt(r2(mgk/fm*100),2)} % · FGK ${fmt(fgk)} · 100 : ${fmt(fl)} = ${fmt(r2(fgk/fl*100),2)} %<br>VwGK ${fmt(vw)} · 100 : ${fmt(hku)} = ${fmt(r2(vw/hku*100),2)} % · VtGK ${fmt(vt)} · 100 : ${fmt(hku)} = ${fmt(r2(vt/hku*100),2)} %<br>SKdU = ${fmt(hku)} + ${fmt(vw)} + ${fmt(vt)} = ${fmt(sk,2)} €<br>BE = ${fmt(ums)} − ${fmt(sk)} = ${fmt(ums-sk,2)} € (${ums-sk>=0?"Gewinn":"Verlust"})`}}},
+  {id:"bv",thema:"bab",titel:"Bestandsveränderungen aus Anfangs- und Schlussbeständen",
+   tipps:["Bestandsveränderung = Schlussbestand − Anfangsbestand.","Positiv = Mehrung (abziehen), negativ = Minderung (hinzurechnen).","HKdU = HKdP − Mehrungen + Minderungen."],
+   erzeuge(){const hkp=rnd(40,95)*10000,au=rnd(2,30)*1000,su=rnd(2,30)*1000,af=rnd(5,60)*1000,sf=rnd(5,60)*1000,bu=su-au,bf=sf-af,hku=hkp-bu-bf;
+    return {frage:`Herstellkosten der Produktion ${fmt(hkp)} €. Unfertige Erzeugnisse: Anfangsbestand ${fmt(au)} €, Schlussbestand ${fmt(su)} €. Fertige Erzeugnisse: Anfangsbestand ${fmt(af)} €, Schlussbestand ${fmt(sf)} €. Gib Bestandsveränderungen als Mehrung positiv, als Minderung negativ ein.`,
+     felder:[{l:"Bestandsveränderung unfertige Erzeugnisse",a:bu,u:"€",d:2},{l:"Bestandsveränderung fertige Erzeugnisse",a:bf,u:"€",d:2},{l:"HK des Umsatzes",a:hku,u:"€",d:2}],
+     weg:`UE: ${fmt(su)} − ${fmt(au)} = ${fmt(bu,2)} € (${bu>0?"Mehrung":bu<0?"Minderung":"keine Veränderung"})<br>FE: ${fmt(sf)} − ${fmt(af)} = ${fmt(bf,2)} € (${bf>0?"Mehrung":bf<0?"Minderung":"keine Veränderung"})<br>HKdU = ${fmt(hkp)} − (${fmt(bu)}) − (${fmt(bf)}) = ${fmt(hku,2)} €`}}},
+  {id:"umlage",thema:"mehr",titel:"Umlage einer allgemeinen Kostenstelle (Stil Probeklausur Aufgabe 3)",
+   tipps:["Erst den Preis je Schlüsseleinheit: Kosten der AKS : Summe der kWh.","Dann je Stelle: kWh · Preis je kWh.","Summe GK = vorläufige Summe + Umlage. FGK-Zuschlag = Summe Fertigung · 100 : Fertigungslöhne."],
+   erzeuge(){const k=[rnd(5,40),rnd(20,90),rnd(2,15),rnd(2,12)].map(x=>x*10000),sum=k.reduce((a,b)=>a+b,0),p=pick([0.08,0.1,0.125,0.1375,0.15,0.2,0.25]),aks=sum*p;
+    const v=[rnd(20,90)*10000,rnd(100,300)*10000,rnd(20,60)*10000,rnd(15,50)*10000],u=k.map(x=>x*p),fl=Math.round((v[1]+u[1])/rnd(105,140)*100/1000)*1000;
+    return {frage:`Allgemeine Kostenstelle „Energie“: ${fmt(aks,2)} €. Verbrauch: Material ${fmt(k[0])} kWh, Fertigung ${fmt(k[1])} kWh, Verwaltung ${fmt(k[2])} kWh, Vertrieb ${fmt(k[3])} kWh. Vorläufige Gemeinkosten: Material ${fmt(v[0])} €, Fertigung ${fmt(v[1])} €, Verwaltung ${fmt(v[2])} €, Vertrieb ${fmt(v[3])} €. Fertigungslöhne ${fmt(fl)} €.`,
+     felder:[{l:"Umlage Material",a:u[0],u:"€",d:2},{l:"Umlage Fertigung",a:u[1],u:"€",d:2},{l:"Umlage Verwaltung",a:u[2],u:"€",d:2},{l:"Umlage Vertrieb",a:u[3],u:"€",d:2},{l:"Summe Gemeinkosten Fertigung",a:v[1]+u[1],u:"€",d:2},{l:"FGK-Zuschlagssatz",a:r2((v[1]+u[1])/fl*100),u:"%",d:2}],
+     weg:`${fmt(aks,2)} € : ${fmt(sum)} kWh = ${fmt(p,4)} €/kWh<br>Material ${fmt(k[0])} · ${fmt(p,4)} = ${fmt(u[0],2)} · Fertigung ${fmt(u[1],2)} · Verwaltung ${fmt(u[2],2)} · Vertrieb ${fmt(u[3],2)}<br>Fertigung: ${fmt(v[1])} + ${fmt(u[1],2)} = ${fmt(v[1]+u[1],2)} €<br>FGK-ZS = ${fmt(v[1]+u[1],2)} · 100 : ${fmt(fl)} = ${fmt(r2((v[1]+u[1])/fl*100),2)} %`}}},
+  {id:"stufen",thema:"mehr",titel:"Mehrstufiger BAB: Kantine und Arbeitsvorbereitung umlegen",
+   tipps:["Schritt 1: Kantine nach Köpfen auf ALLE nachgelagerten Stellen umlegen – auch auf die Arbeitsvorbereitung.","Schritt 2: Die Arbeitsvorbereitung (vorläufige Summe + Kantinenanteil) nur auf die Fertigungshauptstellen A und B umlegen.","Stellen-GK A = vorläufig + Kantine + Anteil Arbeitsvorbereitung. Zuschlag = Stellen-GK · 100 : FL der Stelle."],
+   erzeuge(){const n=[rnd(2,8),rnd(3,12),rnd(4,25),rnd(4,25),rnd(3,15),rnd(3,15)],pp=rnd(3,12)*100,kant=n.reduce((a,b)=>a+b,0)*pp,uk=n.map(x=>x*pp);
+    const [ra,rb]=pick([[1,1],[1,2],[2,1],[2,3],[3,2],[1,3]]);let hv=rnd(20,60)*1000;const rem=(hv+uk[0])%(ra+rb);hv+=rem?(ra+rb-rem):0;
+    const h=hv+uk[0],ha=h/(ra+rb)*ra,hb=h/(ra+rb)*rb,va=rnd(80,250)*1000,vb=rnd(80,250)*1000,ga=va+uk[2]+ha,gb=vb+uk[3]+hb,fla=rnd(6,20)*10000,flb=rnd(6,20)*10000;
+    return {frage:`Allgemeine Kostenstelle Kantine: ${fmt(kant)} €, Schlüssel Mitarbeiter: Arbeitsvorbereitung ${n[0]}, Material ${n[1]}, Fertigung A ${n[2]}, Fertigung B ${n[3]}, Verwaltung ${n[4]}, Vertrieb ${n[5]}. Vorläufige GK: Arbeitsvorbereitung ${fmt(hv)} €, Fertigung A ${fmt(va)} €, Fertigung B ${fmt(vb)} €. Die Arbeitsvorbereitung wird im Verhältnis ${ra} : ${rb} auf A und B umgelegt. Fertigungslöhne A ${fmt(fla)} €, B ${fmt(flb)} €.`,
+     felder:[{l:"Kantinen-Umlage auf die Arbeitsvorbereitung",a:uk[0],u:"€",d:2},{l:"Summe Arbeitsvorbereitung nach Umlage",a:h,u:"€",d:2},{l:"Umlage Arbeitsvorbereitung → A",a:ha,u:"€",d:2},{l:"Stellengemeinkosten A",a:ga,u:"€",d:2},{l:"Stellengemeinkosten B",a:gb,u:"€",d:2},{l:"FGK-Zuschlagssatz A",a:r2(ga/fla*100),u:"%",d:2},{l:"FGK-Zuschlagssatz B",a:r2(gb/flb*100),u:"%",d:2}],
+     weg:`Kantine: ${fmt(kant)} : ${n.reduce((a,b)=>a+b,0)} Köpfe = ${fmt(pp)} € je Kopf → AV ${fmt(uk[0])}, Mat ${fmt(uk[1])}, A ${fmt(uk[2])}, B ${fmt(uk[3])}, Verw ${fmt(uk[4])}, Vertr ${fmt(uk[5])}<br>AV: ${fmt(hv)} + ${fmt(uk[0])} = ${fmt(h)} € → ${ra} : ${rb} → A ${fmt(ha,2)}, B ${fmt(hb,2)}<br>A: ${fmt(va)} + ${fmt(uk[2])} + ${fmt(ha,2)} = ${fmt(ga,2)} € → ${fmt(ga,2)} · 100 : ${fmt(fla)} = ${fmt(r2(ga/fla*100),2)} %<br>B: ${fmt(vb)} + ${fmt(uk[3])} + ${fmt(hb,2)} = ${fmt(gb,2)} € → ${fmt(r2(gb/flb*100),2)} %`}}},
+  {id:"deckung",thema:"norm",titel:"Normal-Gemeinkosten und Über-/Unterdeckung (Stil Aufgabe 496/497)",
+   tipps:["Normal-MGK = FM · Normal-ZS, Normal-FGK = FL · Normal-ZS.","HKdU normal = FM + Normal-MGK + FL + Normal-FGK − Mehrung + Minderung.","Normal-VwGK und -VtGK = HKdU normal · Normal-ZS.","Abweichung je Stelle = Normal − Ist; Summe bilden. Plus = Überdeckung, Minus = Unterdeckung."],
+   erzeuge(){const fm=rnd(20,70)*10000,fl=rnd(15,40)*10000,nm=rnd(6,15),nf=rnd(90,160),nv=rnd(8,14),nt=rnd(4,8),bv=pick([-1,0,1])*rnd(1,6)*5000;
+    const NM=fm*nm/100,NF=fl*nf/100,hku=fm+NM+fl+NF-bv,NV=hku*nv/100,NT=hku*nt/100,ist=[NM,NF,NV,NT].map(x=>Math.round(x*(1+rnd(-8,8)/100)/100)*100);
+    const ab=r2(NM+NF+NV+NT-ist.reduce((a,b)=>a+b,0));
+    return {frage:`Normal-Zuschlagssätze: Material ${nm} %, Fertigung ${nf} %, Verwaltung ${nv} %, Vertrieb ${nt} %. Fertigungsmaterial ${fmt(fm)} €, Fertigungslöhne ${fmt(fl)} €. ${bv===0?"Keine Bestandsveränderungen.":(bv>0?"Bestandsmehrung":"Bestandsminderung")+" fertige Erzeugnisse "+fmt(Math.abs(bv))+" €."} Ist-Gemeinkosten laut BAB: Material ${fmt(ist[0])} €, Fertigung ${fmt(ist[1])} €, Verwaltung ${fmt(ist[2])} €, Vertrieb ${fmt(ist[3])} €. Abweichung: Überdeckung positiv, Unterdeckung negativ eingeben.`,
+     felder:[{l:"Normal-MGK",a:NM,u:"€",d:2},{l:"Normal-FGK",a:NF,u:"€",d:2},{l:"HKdU zu Normalkosten",a:hku,u:"€",d:2},{l:"Normal-VwGK",a:r2(NV),u:"€",d:2},{l:"Normal-VtGK",a:r2(NT),u:"€",d:2},{l:"Abweichung insgesamt (+ Über / − Unter)",a:ab,u:"€",d:2}],
+     weg:`Normal-MGK ${fmt(fm)} · ${nm} % = ${fmt(NM,2)} · Normal-FGK ${fmt(fl)} · ${nf} % = ${fmt(NF,2)}<br>HKdU normal = ${fmt(fm)} + ${fmt(NM,2)} + ${fmt(fl)} + ${fmt(NF,2)}${bv>0?" − "+fmt(bv):bv<0?" + "+fmt(-bv):""} = ${fmt(hku,2)} €<br>Normal-VwGK ${fmt(hku,2)} · ${nv} % = ${fmt(NV,2)} · Normal-VtGK · ${nt} % = ${fmt(NT,2)}<br>Abweichungen (Normal − Ist): Mat ${fmt(r2(NM-ist[0]),2)} · Fert ${fmt(r2(NF-ist[1]),2)} · Verw ${fmt(r2(NV-ist[2]),2)} · Vertr ${fmt(r2(NT-ist[3]),2)}<br>Summe ${fmt(ab,2)} € → ${ab>=0?"Kostenüberdeckung":"Kostenunterdeckung"}`}}},
+  {id:"abl",thema:"norm",titel:"Aus einem fertigen BAB ablesen (Stil Probeklausur Aufgabe 4)",
+   tipps:["Ist-Zuschlagssatz = Ist-Stellengemeinkosten · 100 : Zuschlagsgrundlage.","Bestandsveränderung = HK der Produktion (Ist) − HKdU (Ist); positiv heißt Mehrung.","Gesamtabweichung = Summe Normal-GK − Summe Ist-GK."],
+   erzeuge(){const fm=rnd(20,50)*10000,mi=rnd(30,60)*1000,f1=rnd(10,20)*10000,g1=rnd(100,200)*1000,f2=rnd(10,20)*10000,g2=rnd(100,200)*1000,hkp=fm+mi+f1+g1+f2+g2,bv=pick([-1,1])*rnd(2,10)*2000,hku=hkp-bv;
+    const vi=rnd(30,60)*1000,ti=rnd(30,60)*1000,ist=mi+g1+g2+vi+ti,nor=Math.round(ist*(1+rnd(-4,4)/100)*100)/100;
+    return {frage:`Aus einem BAB: Ist-Stellengemeinkosten Material ${fmt(mi)} €, Fertigung I ${fmt(g1)} €, Fertigung II ${fmt(g2)} €, Verwaltung ${fmt(vi)} €, Vertrieb ${fmt(ti)} € (Summe ${fmt(ist)} €). Fertigungsmaterial ${fmt(fm)} €, Fertigungslöhne I ${fmt(f1)} €, II ${fmt(f2)} €. HK des Umsatzes (Ist) ${fmt(hku)} €. Summe der Normal-Stellengemeinkosten ${fmt(nor,2)} €. Bestandsveränderung als Mehrung positiv, Abweichung als Überdeckung positiv eingeben.`,
+     felder:[{l:"Ist-MGK-Zuschlagssatz",a:r2(mi/fm*100),u:"%",d:2},{l:"Ist-FGK-Zuschlagssatz Fertigung I",a:r2(g1/f1*100),u:"%",d:2},{l:"Bestandsveränderung (+ Mehrung / − Minderung)",a:bv,u:"€",d:2},{l:"Gesamtabweichung (+ Über / − Unter)",a:r2(nor-ist),u:"€",d:2}],
+     weg:`MGK ${fmt(mi)} · 100 : ${fmt(fm)} = ${fmt(r2(mi/fm*100),2)} % · FGK I ${fmt(g1)} · 100 : ${fmt(f1)} = ${fmt(r2(g1/f1*100),2)} %<br>HKdP = ${fmt(fm)} + ${fmt(mi)} + ${fmt(f1)} + ${fmt(g1)} + ${fmt(f2)} + ${fmt(g2)} = ${fmt(hkp)} €; HKdP − HKdU = ${fmt(bv)} € → ${bv>0?"Bestandsmehrung":"Bestandsminderung"}<br>${fmt(nor,2)} − ${fmt(ist)} = ${fmt(r2(nor-ist),2)} € → ${nor-ist>=0?"Kostenüberdeckung":"Kostenunterdeckung"}`}}}],
+
+ karten:[
+  {thema:"grund",vorne:"Hauptfunktion des BAB",hinten:"Gemeinkosten auf Kostenstellen verteilen und Zuschlagssätze ermitteln."},
+  {thema:"grund",vorne:"Einzelkosten",hinten:"direkt einem Produkt zurechenbar: Fertigungsmaterial, Fertigungslöhne."},
+  {thema:"grund",vorne:"Gemeinkosten",hinten:"für viele Produkte gemeinsam (Gehälter, Energie, Abschreibungen) → über den BAB verteilt."},
+  {thema:"grund",vorne:"Kostenstelle",hinten:"Abteilung bzw. Verantwortungsbereich, in dem Kosten entstehen (nicht Produkt, nicht Kunde)."},
+  {thema:"grund",vorne:"Zuschlagsgrundlagen",hinten:"MGK → FM · FGK → FL · VwGK und VtGK → HK des Umsatzes."},
+  {thema:"grund",vorne:"Formel Zuschlagssatz",hinten:"Gemeinkosten der Stelle · 100 : Zuschlagsgrundlage."},
+  {thema:"bab",vorne:"Kalkulationsschema bis SKdU",hinten:"FM + MGK + FL + FGK = HKdP; + Minderung − Mehrung = HKdU; + VwGK + VtGK = SKdU."},
+  {thema:"bab",vorne:"Bestandsmehrung",hinten:"SB > AB: mehr produziert als verkauft → von den HKdP abziehen."},
+  {thema:"bab",vorne:"Bestandsminderung",hinten:"SB < AB: mehr verkauft als produziert → zu den HKdP hinzurechnen."},
+  {thema:"bab",vorne:"Betriebsergebnis",hinten:"Umsatzerlöse − Selbstkosten des Umsatzes."},
+  {thema:"bab",vorne:"Fertigungslöhne steigen → FGK-ZS?",hinten:"sinkt (Nenner größer). VwGK/VtGK-ZS sinken auch (HKdU größer)."},
+  {thema:"bab",vorne:"Rohstoffpreise sinken → MGK-ZS?",hinten:"steigt (Nenner FM kleiner)."},
+  {thema:"mehr",vorne:"Fertigungshauptstelle",hinten:"stellt Produkte her (Dreherei, Montage); eigener FGK-Zuschlag auf eigene FL."},
+  {thema:"mehr",vorne:"Fertigungshilfsstelle",hinten:"arbeitet nur der Fertigung zu (Arbeitsvorbereitung, Konstruktion) → wird nur auf die FHS umgelegt."},
+  {thema:"mehr",vorne:"Allgemeine Kostenstelle",hinten:"arbeitet allen Stellen zu (Kantine, Energie, Wasser, Fuhrpark) → wird auf alle nachgelagerten Stellen umgelegt."},
+  {thema:"mehr",vorne:"Innerbetriebliche Leistungsverrechnung",hinten:"Umlage der Kosten allgemeiner Kostenstellen (bzw. Hilfsstellen) auf die nachgelagerten Stellen."},
+  {thema:"mehr",vorne:"Reihenfolge mehrstufiger BAB",hinten:"verteilen → AKS umlegen → Hilfsstelle umlegen → Stellen-GK → Zuschlagssätze."},
+  {thema:"mehr",vorne:"Umlage nach Schlüssel",hinten:"Kosten der AKS : Summe Schlüsseleinheiten = Satz je Einheit; × Einheiten der Stelle."},
+  {thema:"mehr",vorne:"Vorteil Maschinenstundensatz (nur Probeklausur-Frage)",hinten:"rechnet die maschinenabhängigen Gemeinkosten den Kostenträgern genauer zu."},
+  {thema:"norm",vorne:"Istkosten",hinten:"tatsächlich angefallen, stehen erst nach der Periode fest, schwanken."},
+  {thema:"norm",vorne:"Normalkosten",hinten:"Durchschnitt vergangener Perioden; feste Normal-Zuschlagssätze für schnelle, gleichmäßige Kalkulation."},
+  {thema:"norm",vorne:"Normal-Gemeinkosten",hinten:"Zuschlagsgrundlage · Normal-Zuschlagssatz (VwGK/VtGK auf HKdU zu Normalkosten)."},
+  {thema:"norm",vorne:"Kostenüberdeckung",hinten:"Normal-GK > Ist-GK → Abweichung positiv; es wurde zu viel verrechnet."},
+  {thema:"norm",vorne:"Kostenunterdeckung",hinten:"Normal-GK < Ist-GK → Abweichung negativ; es wurde zu wenig verrechnet."},
+  {thema:"norm",vorne:"Ursache Unterdeckung",hinten:"gestiegene Gemeinkosten in der Stelle (z. B. Verpackung, Energie, Reparatur). Nie Einzelkosten!"},
+  {thema:"norm",vorne:"Betriebsergebnis mit Normalkosten",hinten:"Umsatzergebnis (Erlöse − SK zu Normalkosten) + Überdeckung − Unterdeckung."}],
+
+ klausur:{
+  minuten:60,
+  notenschluessel:[[92,"1 · sehr gut"],[81,"2 · gut"],[67,"3 · befriedigend"],[50,"4 · ausreichend"],[30,"5 · mangelhaft"],[0,"6 · ungenügend"]],
+  hinweis:"Rechen-, Ankreuz- und Zuordnungsaufgaben bewertet das Tool selbst. Bei Textaufgaben vergibst du die Punkte nach der Musterlösung selbst. Note nach IHK-Schlüssel – Herr Lauer kann anders bewerten. Ergebnisse immer mit 2 Nachkommastellen.",
+  mindestAufgaben:5,
+  bausteine:[
+   {thema:"grund",titel:"Ankreuzaufgaben zum BAB (Stil Lauer)",einleitung:"Bitte jeweils nur 1 Kreuzchen.",teile:[{typ:"mc",ids:["g1","g2","g3","g4","g5","g6","m1","b1","n1"],anzahl:6,punkte:2}]},
+   {thema:"grund",titel:"Kostenarten den Kostenstellen zuordnen",teile:[{typ:"zuordnung",set:"kart",anzahl:6,punkte:1,kopf:"Kostenart"},{typ:"mc",ids:["g3","g4"],anzahl:1,punkte:2}]},
+   {thema:"bab",titel:"Einfacher BAB",einleitung:"Bearbeite mit Hilfe der Angaben die Aufgaben.",teile:[{typ:"rechnen",id:"bab1",punkte:[1,1,1,1,1,1,1,2]}]},
+   {thema:"bab",titel:"Bestandsveränderungen und Kostenstruktur",teile:[{typ:"rechnen",id:"bv",punkte:[1,1,2]},{typ:"zuordnung",set:"struk",anzahl:4,punkte:1,kopf:"Situation"},{typ:"text",id:"t_bv"}]},
+   {thema:"mehr",titel:"Umlage der allgemeinen Kostenstelle „Energie“",teile:[{typ:"rechnen",id:"umlage",punkte:[1,1,1,1,2,2]},{typ:"mc",ids:["m1","m5"],anzahl:1,punkte:2}]},
+   {thema:"mehr",titel:"Mehrstufiger BAB",teile:[{typ:"rechnen",id:"stufen",punkte:[1,1,1,1,1,2,2]},{typ:"zuordnung",set:"stelle",anzahl:4,punkte:1,kopf:"Kostenstelle"}]},
+   {thema:"mehr",titel:"Kostenstellen einrichten",teile:[{typ:"text",id:"t_stellen"},{typ:"mc",ids:["m2","m3","m4"],anzahl:2,punkte:2}]},
+   {thema:"norm",titel:"Kostenüber- und Kostenunterdeckung",teile:[{typ:"rechnen",id:"deckung",punkte:[1,1,2,1,1,2]},{typ:"mc",ids:["n2","n4"],anzahl:1,punkte:2}]},
+   {thema:"norm",titel:"BAB mit Ist- und Normalkosten auswerten",teile:[{typ:"rechnen",id:"abl",punkte:[2,2,2,2]},{typ:"zuordnung",set:"deck",anzahl:4,punkte:1,kopf:"Fall"},{typ:"mc",ids:["n2","n3","n5"],anzahl:1,punkte:2}]},
+   {thema:"norm",titel:"Ist- und Normalkosten erklären",teile:[{typ:"text",id:"t_ist"},{typ:"mc",ids:["n1","n3","n5"],anzahl:2,punkte:2}]}],
+  original:{titel:"Original-Probeklausur für den 09.12.2026 (Herr Lauer)",
+   text:"Büro-Enterprises OHG · Reifenwerke Phönix AG · Gummiwerke Rostock (Anlage 1). Die Punktangaben der Aufgaben ergeben 41 Punkte (im Kopf des Blatts steht „max. 50“). Teilpunkte innerhalb einer Aufgabe hat Claude verteilt, wo das Blatt keine nennt. Lösungen sind von Claude nachgerechnet – keine Lösung von Herrn Lauer.",
+   punkte:41,
+   aufgaben:[
+    {thema:"grund",titel:"Aufgabe 1 · Ankreuzaufgaben zum BAB (12 P.)",einleitung:"Bitte jeweils nur 1 Kreuzchen.",teile:[
+     {typ:"auswahl",frage:"1) Welche Hauptfunktion erfüllt der Betriebsabrechnungsbogen?",antworten:["Ermittlung des Jahresüberschusses","Verteilung der Gemeinkosten auf Kostenstellen","Ermittlung der liquiden Mittel","Berechnung der Umsatzsteuer"],richtig:1,punkte:2},
+     {typ:"auswahl",frage:"2) Welche Kostenstelle gehört üblicherweise zu den Hauptkostenstellen eines Industriebetriebs?",antworten:["Material","Kantine","Energieversorgung","Lehrwerkstatt"],richtig:0,punkte:2},
+     {typ:"auswahl",frage:"3) Was sind Kostenstellen im BAB?",antworten:["Verschiedene Kundengruppen eines Unternehmens","Fixkosten der Geschäftsleitung","Verschiedene Produktgruppen eines Unternehmens","Verschiedene Abteilungen eines Unternehmens"],richtig:3,punkte:2},
+     {typ:"auswahl",frage:"4) Auf welche Bezugsgröße werden Verwaltungsgemeinkosten in der Kalkulation meistens verrechnet?",antworten:["Materialeinzelkosten","Fertigungslöhne","Herstellkosten des Umsatzes","Anschaffungskosten"],richtig:2,punkte:2},
+     {typ:"auswahl",frage:"5) Was beschreibt der Begriff „innerbetriebliche Leistungsverrechnung“?",antworten:["Die Umlage der Gemeinkosten einer „allgemeinen Kostenstelle“ auf die nachgelagerten Kostenstellen","Bildung eines Verwaltungsgemeinkostenzuschlagssatzes","Ermittlung einer Kostenüberdeckung","Ermittlung von Bestandsveränderungen"],richtig:0,punkte:2},
+     {typ:"auswahl",frage:"6) Warum werden Zuschlagssätze im BAB berechnet?",antworten:["Zur Bestimmung von Materialeinzelkosten","Zur Bestimmung der Angebotspreise","Zur Ermittlung von Bestandsveränderungen","Zur Ermittlung verursachungsgerechter Selbstkosten je Kostenträger"],richtig:3,punkte:2}],
+     loesung:"1) 2 · 2) 1 (Material) · 3) 4 (Abteilungen) · 4) 3 (HKdU) · 5) 1 · 6) 4"},
+    {thema:"bab",titel:"Aufgabe 2 · Einfacher BAB, April 2026 (9 P.)",einleitung:`<div class="tbl"><table><tr><th>Gemeinkosten</th><th>Summe</th><th>Material</th><th>Fertigung</th><th>Verwaltung</th><th>Vertrieb</th></tr>
+<tr><td>Gehälter</td><td class="n">280.000,00</td><td class="n">15.000,00</td><td class="n">40.000,00</td><td class="n">180.000,00</td><td class="n">45.000,00</td></tr>
+<tr><td>Hilfslöhne</td><td class="n">60.000,00</td><td class="n">5.000,00</td><td class="n">40.000,00</td><td class="n">10.000,00</td><td class="n">5.000,00</td></tr>
+<tr><td>Sozialabgaben</td><td class="n">120.000,00</td><td class="n">7.000,00</td><td class="n">35.000,00</td><td class="n">65.000,00</td><td class="n">13.000,00</td></tr>
+<tr><td>Honorar</td><td class="n">20.000,00</td><td class="n">0</td><td class="n">0</td><td class="n">15.000,00</td><td class="n">5.000,00</td></tr>
+<tr><td>Betriebliche Steuern</td><td class="n">59.000,00</td><td class="n">6.000,00</td><td class="n">34.000,00</td><td class="n">14.000,00</td><td class="n">5.000,00</td></tr>
+<tr><td>Abschreibungen</td><td class="n">90.000,00</td><td class="n">14.000,00</td><td class="n">64.000,00</td><td class="n">10.000,00</td><td class="n">2.000,00</td></tr>
+<tr><td>Energie</td><td class="n">147.000,00</td><td class="n">8.000,00</td><td class="n">110.000,00</td><td class="n">20.000,00</td><td class="n">9.000,00</td></tr>
+<tr><td>Wasser</td><td class="n">44.000,00</td><td class="n">3.000,00</td><td class="n">25.000,00</td><td class="n">12.000,00</td><td class="n">4.000,00</td></tr>
+<tr class="sum"><td>Summe</td><td class="n">820.000,00</td><td class="n">58.000,00</td><td class="n">348.000,00</td><td class="n">326.000,00</td><td class="n">88.000,00</td></tr></table></div>
+<p>Zuschlagsgrundlagen: Fertigungsmaterial 640.000,00 €, Fertigungslöhne 280.000,00 €. Umsatzerlöse im April: 2.200.000,00 €.</p>`,teile:[
+     {typ:"zahl",label:"1) Herstellkosten des Umsatzes",antwort:1326000,punkte:1,einheit:"€",toleranz:0.011},
+     {typ:"zahl",label:"1) Selbstkosten des Umsatzes",antwort:1740000,punkte:2,einheit:"€",toleranz:0.011},
+     {typ:"zahl",label:"2) MGK-Zuschlagssatz",antwort:9.06,punkte:1,einheit:"%",toleranz:0.011},
+     {typ:"zahl",label:"2) FGK-Zuschlagssatz",antwort:124.29,punkte:1,einheit:"%",toleranz:0.011},
+     {typ:"zahl",label:"2) VwGK-Zuschlagssatz",antwort:24.59,punkte:1,einheit:"%",toleranz:0.011},
+     {typ:"zahl",label:"2) VtGK-Zuschlagssatz",antwort:6.64,punkte:1,einheit:"%",toleranz:0.011},
+     {typ:"zahl",label:"3) Betriebsergebnis April",antwort:460000,punkte:2,einheit:"€",toleranz:0.011}],
+     loesung:"HKdU = 640.000 + 58.000 + 280.000 + 348.000 = 1.326.000,00 € (keine Bestandsveränderungen) · SKdU = 1.326.000 + 326.000 + 88.000 = 1.740.000,00 €<br>MGK 58.000 · 100 : 640.000 = 9,06 % · FGK 348.000 · 100 : 280.000 = 124,29 % · VwGK 326.000 · 100 : 1.326.000 = 24,59 % · VtGK 88.000 · 100 : 1.326.000 = 6,64 %<br>BE = 2.200.000 − 1.740.000 = 460.000,00 € Gewinn"},
+    {thema:"mehr",titel:"Aufgabe 3 · Umlage der allgemeinen Kostenstelle „Energie“ (10 P.)",einleitung:`<p>BAB der Reifenwerke Phönix AG, März 2026.</p><div class="tbl"><table><tr><th></th><th>AKS Energie</th><th>Material</th><th>Fertigung</th><th>Verwaltung</th><th>Vertrieb</th></tr>
+<tr><td>Vorläufige Summe GK</td><td class="n">110.000,00</td><td class="n">720.000,00</td><td class="n">2.450.000,00</td><td class="n">375.000,00</td><td class="n">425.000,00</td></tr>
+<tr><td>Schlüssel (800.000 kWh)</td><td></td><td class="n">180.000 kWh</td><td class="n">520.000 kWh</td><td class="n">60.000 kWh</td><td class="n">40.000 kWh</td></tr></table></div><p>Fertigungslöhne: 2.082.000,00 €.</p>`,teile:[
+     {typ:"zahl",label:"1) Umlage Energie → Material",antwort:24750,punkte:0.5,einheit:"€",toleranz:0.011},
+     {typ:"zahl",label:"1) Umlage Energie → Fertigung",antwort:71500,punkte:0.5,einheit:"€",toleranz:0.011},
+     {typ:"zahl",label:"1) Umlage Energie → Verwaltung",antwort:8250,punkte:0.5,einheit:"€",toleranz:0.011},
+     {typ:"zahl",label:"1) Umlage Energie → Vertrieb",antwort:5500,punkte:0.5,einheit:"€",toleranz:0.011},
+     {typ:"zahl",label:"2) Kostenstellengemeinkosten Material",antwort:744750,punkte:2,einheit:"€",toleranz:0.011},
+     {typ:"zahl",label:"3) FGK-Zuschlagssatz",antwort:121.11,punkte:2,einheit:"%",toleranz:0.011},
+     {typ:"auswahl",frage:"4) Welche Aussage zu den Herstellkosten des Umsatzes ist korrekt?",antworten:["Die Herstellkosten des Umsatzes sind die Zuschlagsgrundlage im Materialbereich.","Bestandsminderungen an fertigen Erzeugnissen müssen von den Herstellkosten der Erzeugung abgezogen werden.","Sondereinzelkosten der Fertigung werden bei der Berechnung der HKdU in keinem Falle berücksichtigt.","Bestandsmehrungen an fertigen Erzeugnissen müssen von den Herstellkosten der Erzeugung abgezogen werden.","Bestandsveränderungen werden bei der Berechnung auf keinen Fall berücksichtigt."],richtig:3,punkte:2},
+     {typ:"auswahl",frage:"5) Worin liegt der Vorteil der Maschinenstundensatzrechnung?",antworten:["Er schließt die Sondereinzelkosten der Fertigung mit ein.","Er bezieht auch die Fertigungslöhne mit ein.","Er enthält keine beschäftigungsunabhängigen Kosten.","Er enthält alle fixen und variablen Kosten der Fertigung.","Er rechnet die maschinenabhängigen Gemeinkosten den Kostenträgern genauer zu."],richtig:4,punkte:2}],
+     loesung:"110.000 : 800.000 kWh = 0,1375 €/kWh → Material 24.750 · Fertigung 71.500 · Verwaltung 8.250 · Vertrieb 5.500 (Summe 110.000)<br>Material: 720.000 + 24.750 = 744.750,00 € · Fertigung: 2.450.000 + 71.500 = 2.521.500 → 2.521.500 · 100 : 2.082.000 = 121,11 %<br>4) Antwort 4 (Mehrung abziehen) · 5) Antwort 5 (Maschinenstundensatz war im Unterricht noch nicht dran)"},
+    {thema:"norm",titel:"Aufgabe 4 · Mehrstufiger BAB, Anlage 1 (10 P.)",einleitung:`<p>BAB der Gummiwerke Rostock GmbH & Co. KG, Oktober 2024 (Anlage 1, Beträge in €):</p><div class="tbl"><table><tr><th></th><th>Summe</th><th>Allg. Bereich</th><th>Material</th><th>F-Hilfsstelle</th><th>FHS I</th><th>FHS II</th><th>Verwaltung</th><th>Vertrieb</th></tr>
+<tr><td>Diverse GK (gesamt)</td><td class="n">420.000,00</td><td class="n">26.000,00</td><td class="n">42.000,00</td><td class="n">32.000,00</td><td class="n">110.000,00</td><td class="n">128.000,00</td><td class="n">36.000,00</td><td class="n">46.000,00</td></tr>
+<tr><td>Umlage Allg. Kostenstelle</td><td></td><td class="n">→</td><td class="n">2.000,00</td><td class="n">4.000,00</td><td class="n">8.000,00</td><td class="n">6.000,00</td><td class="n">4.000,00</td><td class="n">2.000,00</td></tr>
+<tr><td>Zwischensummen</td><td class="n">420.000,00</td><td></td><td class="n">44.000,00</td><td class="n">36.000,00</td><td class="n">118.000,00</td><td class="n">134.000,00</td><td class="n">40.000,00</td><td class="n">48.000,00</td></tr>
+<tr><td>Umlage Hilfskostenstelle</td><td></td><td></td><td></td><td class="n">→</td><td class="n">24.000,00</td><td class="n">12.000,00</td><td></td><td></td></tr>
+<tr class="sum"><td>Ist-Stellengemeinkosten</td><td class="n">420.000,00</td><td></td><td class="n">44.000,00</td><td></td><td class="n">142.000,00</td><td class="n">146.000,00</td><td class="n">40.000,00</td><td class="n">48.000,00</td></tr>
+<tr><td>Zuschlagsgrundlagen (Ist)</td><td></td><td></td><td class="n">FM 320.000,00</td><td></td><td class="n">FL 140.400,00</td><td class="n">FL 122.000,00</td><td colspan="2" class="n">HKdU (Ist) 902.400,00</td></tr>
+<tr><td>Ist-Zuschlagssätze</td><td></td><td></td><td class="n">?</td><td></td><td class="n">…</td><td class="n">…</td><td class="n">…</td><td class="n">…</td></tr>
+<tr><td>Zuschlagsgrundlagen (Normal)</td><td></td><td></td><td class="n">320.000,00</td><td></td><td class="n">140.400,00</td><td class="n">122.000,00</td><td colspan="2" class="n">HKdU (Normal) 908.492,00</td></tr>
+<tr><td>Normal-Zuschlagssätze</td><td></td><td></td><td class="n">15,00 %</td><td></td><td class="n">98,00 %</td><td class="n">125,00 %</td><td class="n">5,00 %</td><td class="n">5,00 %</td></tr>
+<tr><td>Normal-Stellengemeinkosten</td><td></td><td></td><td class="n">48.000,00</td><td></td><td class="n">137.592,00</td><td class="n">152.500,00</td><td class="n">45.424,60</td><td class="n">45.424,60</td></tr>
+<tr><td>Kostenüberdeckung (+)</td><td></td><td></td><td class="n">4.000,00</td><td></td><td></td><td class="n">6.500,00</td><td class="n">5.424,60</td><td></td></tr>
+<tr><td>Kostenunterdeckung (−)</td><td></td><td></td><td></td><td></td><td class="n">4.408,00</td><td></td><td></td><td class="n">2.575,40</td></tr></table></div>`,teile:[
+     {typ:"tabelle",kopf:"Kostenstelle – welche Kennziffer gehört hierhin?",optionen:[{k:"1",l:"1 Abschreibungen Spritzgussmaschine"},{k:"2",l:"2 Gehalt des Vertriebsleiters"},{k:"3",l:"3 Energiekosten Lagerraum Warenannahme"},{k:"4",l:"4 Verpackungskosten Motorradreifen (Versand)"},{k:"5",l:"5 Abschreibungen Kopiergerät Versandabteilung"},{k:"6",l:"6 Miete für die Werkskantine"}],punkte:1,zeilen:[["1) Fertigungshauptstelle","1"],["1) Allgemeine Kostenstelle","6"]]},
+     {typ:"zahl",label:"2) Ist-Gemeinkostenzuschlagssatz Materialstelle",antwort:13.75,punkte:2,einheit:"%",toleranz:0.011},
+     {typ:"zahl",label:"3) Bestandsveränderung (Betrag)",antwort:12000,punkte:1,einheit:"€",toleranz:0.011},
+     {typ:"auswahl",frage:"3) Bestandsmehrung oder Bestandsminderung?",antworten:["Bestandsmehrung","Bestandsminderung"],richtig:0,punkte:1},
+     {typ:"zahl",label:"4) Gesamte Kostenabweichung (Betrag)",antwort:8941.2,punkte:1,einheit:"€",toleranz:0.011},
+     {typ:"auswahl",frage:"4) Kostenüberdeckung oder Kostenunterdeckung?",antworten:["Kostenüberdeckung","Kostenunterdeckung"],richtig:0,punkte:1},
+     {typ:"auswahl",frage:"5) Welche Schlussfolgerung können Sie aus den Kostenabweichungen ziehen?",antworten:["Gestiegene Verpackungskosten können der Grund für die Kostenabweichung in der Kostenstelle Vertrieb sein.","Die Kostenunterdeckung in der Materialstelle kann durch gesunkene Kosten bei der Materialprüfung entstanden sein.","Die Abweichung im Bereich der Einzelkosten führt zu einer Kostenunterdeckung.","Gestiegene Fertigungslöhne aufgrund von Überstunden können der Grund für die Kostenunterdeckung in der Fertigungshauptstelle I sein.","Die Kostenabweichung in der Fertigungsstelle II kann auf gestiegene Betriebs- und Hilfsstoffkosten zurückzuführen sein."],richtig:0,punkte:2}],
+     loesung:"1) Fertigungshauptstelle: 1 (Spritzgussmaschine) · Allgemeine Kostenstelle: 6 (Werkskantine)<br>2) 44.000 · 100 : 320.000 = 13,75 %<br>3) HKdP (Ist) = 320.000 + 44.000 + 140.400 + 142.000 + 122.000 + 146.000 = 914.400; HKdU (Ist) 902.400 → 12.000,00 € Bestandsmehrung (Probe Normal: 920.492 − 908.492)<br>4) Normal 428.941,20 − Ist 420.000 = 8.941,20 € Kostenüberdeckung<br>5) Antwort 1: Vertrieb hat eine Unterdeckung, gestiegene Verpackungskosten passen. 2 falsch (Material ist überdeckt), 3 falsch (Einzelkosten führen nicht zu Über-/Unterdeckung), 4 falsch (FL sind Einzelkosten), 5 falsch (FHS II ist überdeckt, gestiegene Kosten würden Unterdeckung bewirken)"}]}
+ },
+ anhangHtml:`<h3>Zum Nachlesen: Probeklausur 09.12.2026 mit Lösungen</h3>
+<p class="note">Alle Lösungen sind von Claude nachgerechnet (Python-Prüfskript) – keine offiziellen Lösungen von Herrn Lauer. Die Musterlösungen von Herrn Lauer zu den Aufgaben 488–490, 496 und 497 liegen im Moodle-Kurs.</p>
+<details class="sol"><summary>Aufgabe 1 · Ankreuzaufgaben</summary><p>1) Verteilung der Gemeinkosten auf Kostenstellen · 2) Material · 3) verschiedene Abteilungen · 4) Herstellkosten des Umsatzes · 5) Umlage der Gemeinkosten einer allgemeinen Kostenstelle auf die nachgelagerten Stellen · 6) verursachungsgerechte Selbstkosten je Kostenträger</p></details>
+<details class="sol"><summary>Aufgabe 2 · Einfacher BAB</summary><p>HKdU = 640.000 + 58.000 + 280.000 + 348.000 = <b>1.326.000,00 €</b>; SKdU = 1.326.000 + 326.000 + 88.000 = <b>1.740.000,00 €</b>.</p><p>MGK 9,06 % · FGK 124,29 % · VwGK 24,59 % · VtGK 6,64 %. Betriebsergebnis = 2.200.000 − 1.740.000 = <b>460.000,00 €</b>.</p></details>
+<details class="sol"><summary>Aufgabe 3 · Umlage Energie</summary><p>0,1375 €/kWh → Material 24.750,00 · Fertigung 71.500,00 · Verwaltung 8.250,00 · Vertrieb 5.500,00. Material gesamt <b>744.750,00 €</b>. FGK-Zuschlag 2.521.500 · 100 : 2.082.000 = <b>121,11 %</b>. 4) Bestandsmehrungen abziehen. 5) maschinenabhängige GK genauer zurechnen.</p></details>
+<details class="sol"><summary>Aufgabe 4 · Mehrstufiger BAB (Anlage 1)</summary><p>1) FHS: 1 · AKS: 6. 2) <b>13,75 %</b>. 3) <b>12.000,00 € Bestandsmehrung</b>. 4) <b>8.941,20 € Kostenüberdeckung</b>. 5) Antwort 1 (Verpackungskosten → Vertrieb unterdeckt).</p></details>`
+};
+/* ===== ENDE INHALT ===== */
+
+/* ===== PROGRAMM – ab hier nichts ändern ===== */
+const NS="lp_"+KURS.id+"_";
+const store={get(k,d){try{const v=localStorage.getItem(NS+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function parseNum(s){s=String(s).trim().replace(/\s|€|%/g,"").replace("−","-");if(!s)return NaN;
+  if(s.includes(",")){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+const TH={};KURS.themen.forEach(t=>TH[t.id]=t);
+const thName=id=>(TH[id]||{name:id}).name;
+
+/* Kopf, Themenfarben, Startseite */
+(function(){document.title=KURS.titel;$("#kMark").textContent=KURS.kurz||"";$("#kTitel").textContent=KURS.titel;$("#kSub").textContent=KURS.untertitel||"";
+ let css=":root{"+KURS.themen.map(t=>`--t-${t.id}:${t.farbe};`).join("")+"}";
+ const dk=KURS.themen.map(t=>`--t-${t.id}:${t.farbeDunkel||t.farbe};`).join("");
+ css+=`@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${dk}}}:root[data-theme="dark"]{${dk}}`;
+ css+=KURS.themen.map(t=>`.tc-${t.id}{--tc:var(--t-${t.id})}`).join("");$("#themenfarben").textContent=css;
+ $("#kInfo").textContent=KURS.klausurInfo||"";$("#kEinleitung").textContent=KURS.einleitung||"";
+ $("#kKacheln").innerHTML=(KURS.kacheln||[]).map(k=>`<div class="fact"><b>${k[0]}</b><small>${k[1]}</small></div>`).join("");
+ if(KURS.lernplan&&KURS.lernplan.length)$("#kPlan").innerHTML=KURS.lernplan.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");else $("#pPlan").hidden=true;
+ if(KURS.tippsHtml)$("#kTipps").innerHTML=KURS.tippsHtml;else $("#pTipps").hidden=true;
+ $("#kLernenLead").textContent=KURS.lernenLead||"";
+ const el=$("#cd");if(KURS.klausurDatum){const h=new Date(),t0=Date.UTC(h.getFullYear(),h.getMonth(),h.getDate()),p=KURS.klausurDatum.split("-").map(Number),d=Math.round((Date.UTC(p[0],p[1]-1,p[2])-t0)/864e5);
+  if(d>1)el.innerHTML=`Noch <span class="big">${d}</span> Tage bis zur Klausur`;else if(d===1)el.textContent="Morgen ist die Klausur";else if(d===0)el.textContent="Heute ist Klausur – viel Erfolg!";else el.textContent="Die Klausur ist geschrieben"}else el.textContent=KURS.titel})();
+
+/* Reiter */
+const views=["start","lernen","ueben","karten","klausur"];
+function show(v,openId){if(!views.includes(v))v="start";
+  views.forEach(x=>{$("#v-"+x).hidden=x!==v;$("#t-"+x).setAttribute("aria-selected",x===v?"true":"false")});
+  try{history.replaceState(null,"","#"+v)}catch(e){}
+  if(openId){const d=document.getElementById(openId);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"start"}),50)}}else window.scrollTo(0,0);
+  if(v==="start"){renderWeak();renderProgress()}store.set("view",v)}
+$$("nav.tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.v)));
+document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();show(a.dataset.go,a.dataset.open)}});
+
+/* Schwachstellen und Fortschritt */
+let weak=store.get("weak",{});
+function logRes(id,label,area,ok){const w=weak[id]||(weak[id]={l:label,a:area,f:0,r:0});w.l=label;w.a=area;if(ok)w.r++;else w.f++;store.set("weak",weak)}
+const kapId=th=>{const i=KURS.kapitel.findIndex(k=>k.thema===th);return i<0?"":"k"+(i+1)};
+function renderWeak(){const box=$("#weakList");const list=Object.values(weak).map(w=>({...w,s:w.f*2-w.r})).filter(w=>w.f>0&&w.s>0).sort((a,b)=>b.s-a.s||b.f-a.f).slice(0,12);
+  if(!list.length){box.innerHTML='<p class="note">Noch keine offenen Schwachstellen.</p>';return}
+  box.innerHTML=list.map(w=>`<div class="wk"><span class="chip no">${w.f}× falsch</span><span class="lab"><b>${esc(w.l)}</b><small><span class="tag tc-${w.a}">${esc(thName(w.a))}</span>${w.r}× richtig</small></span>${kapId(w.a)?`<a href="#lernen" data-go="lernen" data-open="${kapId(w.a)}">nachlesen</a>`:"<span></span>"}</div>`).join("")}
+function renderProgress(){let R=0,F=0;$("#progress").innerHTML=KURS.themen.map(t=>{let r=0,f=0;Object.values(weak).forEach(w=>{if(w.a===t.id){r+=w.r;f+=w.f}});R+=r;F+=f;const n=r+f,p=n?Math.round(r*100/n):0;
+  return `<div class="prog tc-${t.id}"><span><span class="tag">${esc(t.name)}</span></span><div class="pb" aria-hidden="true"><i style="width:${p}%"></i></div><small>${n?p+" % · "+r+"/"+n:"noch nicht geübt"}</small></div>`}).join("");
+  $("#progTotal").textContent=R+F?`gesamt ${Math.round(R*100/(R+F))} % richtig`:""}
+$("#wkReset").addEventListener("click",()=>{weak={};store.set("weak",weak);renderWeak();renderProgress()});
+
+/* Checkliste */
+const ckState=store.get("ck",{});
+if(KURS.checkliste&&KURS.checkliste.length){KURS.checkliste.forEach(([nr,t])=>{const l=document.createElement("label");l.className="check";l.innerHTML=`<input type="checkbox"><span>… ${t}</span><span class="nr">${nr}</span>`;
+  const i=l.querySelector("input");i.checked=!!ckState[nr];i.addEventListener("change",()=>{ckState[nr]=i.checked;store.set("ck",ckState);ckUpd()});$("#checklist").appendChild(l)});
+  $("#kCheckHinweis").textContent=KURS.checklisteHinweis||"";$("#kCheckAus").textContent=KURS.checklisteAusgelassen||""}else{$("#pCheck").hidden=true;$("#ckRing").hidden=true}
+function ckUpd(){const n=(KURS.checkliste||[]).filter(c=>ckState[c[0]]).length,tot=(KURS.checkliste||[]).length||1,p=Math.round(n*100/tot);$("#ckBar").style.width=p+"%";$("#ckCount").textContent=n+" von "+tot;$("#ckRing").style.setProperty("--p",p);$("#ckRingPct").textContent=p+" %"}
+ckUpd();
+
+/* Kapitel */
+$("#kapitel").innerHTML=KURS.kapitel.map((k,i)=>`<details class="chap tc-${k.thema}" id="k${i+1}"${i===0?" open":""}><summary><span class="k">${i+1}</span><h3>${k.titel}</h3><span class="s">${k.checkliste?"Checkliste "+k.checkliste:""}</span></summary><div class="body">${k.html}</div></details>`).join("");
+
+/* Auswahlfragen */
+function choiceItem(box,it,options,area,prefix,done){
+  box.innerHTML=`<div class="q"></div><div class="choices"></div><div class="fb" aria-live="polite"></div>`;$(".q",box).textContent=it.t;const ch=$(".choices",box),fb=$(".fb",box);let answered=false;
+  options.forEach(o=>{const b=document.createElement("button");b.type="button";b.textContent=o.l;
+    b.addEventListener("click",()=>{if(answered)return;answered=true;const ok=o.k===it.a;$$("button",ch).forEach((x,j)=>{if(options[j].k===it.a)x.classList.add("right")});if(!ok)b.classList.add("wrong");
+      fb.className="fb "+(ok?"ok":"no");fb.textContent=(ok?"Richtig. ":"Nicht ganz. ")+(it.e||"");logRes(prefix+it.t,it.t,area,ok);done&&done(ok)});ch.appendChild(b)})}
+(KURS.zuordnungen||[]).forEach(z=>{const root=document.createElement("div");root.className="panel trainer tc-"+z.thema;
+  root.innerHTML=`<div class="row" style="justify-content:space-between"><h3>${z.titel}</h3><span class="score"></span></div>${z.hinweis?`<p class="note">${z.hinweis}</p>`:""}<div class="stack" data-box></div><div class="row"><button class="btn" data-next>Weiter</button><button class="btn ghost" data-reset>Von vorn</button></div>`;
+  $("#quizze").appendChild(root);let order=shuffle(z.items),i=0,right=0,done=0,answered=false;const box=$("[data-box]",root),sc=$(".score",root);
+  const upd=()=>sc.textContent=`${right} / ${done} richtig · ${Math.min(i+1,order.length)} von ${order.length}`;
+  function render(){answered=false;if(i>=order.length){box.innerHTML=`<div class="q">Fertig! ${right} von ${done} richtig.</div>`;upd();return}choiceItem(box,order[i],z.optionen,z.thema,z.id+":",ok=>{answered=true;done++;if(ok)right++;upd()});upd()}
+  $("[data-next]",root).addEventListener("click",()=>{if(!answered&&i<order.length){const fb=$(".fb",box);fb.className="fb no";fb.textContent="Erst eine Antwort wählen.";return}i++;render()});
+  $("[data-reset]",root).addEventListener("click",()=>{order=shuffle(z.items);i=0;right=0;done=0;render()});render()});
+
+/* Rechenaufgaben mit gestuften Tipps */
+const RG={};(KURS.rechnen||[]).forEach(r=>RG[r.id]=r);
+function hintButton(btn,list,hints,last){let n=0;const lab=()=>{btn.textContent=n<hints.length?`Tipp ${n+1} von ${hints.length}`:"Lösungsweg zeigen"};list.innerHTML="";lab();
+  btn.onclick=()=>{if(n<hints.length){const li=document.createElement("li");li.textContent=hints[n++];list.appendChild(li);lab()}else if(last)last()}}
+let seq=0;
+function buildCalc(box,id,opts={}){const r=RG[id],g=r.erzeuge(),pre="c"+(++seq)+"_";let first=true;
+  box.innerHTML=`<h3>${r.titel}</h3><p>${g.frage}</p><div class="fields"></div><div class="row"><button class="btn" data-c>Prüfen</button>${r.tipps&&r.tipps.length?'<button class="btn ghost" data-h>Tipp</button>':""}${opts.next?'<button class="btn ghost" data-w>Weiter</button>':'<button class="btn ghost" data-n>Neue Zahlen</button>'}</div><ol class="hints"></ol><div class="fb" aria-live="polite"></div><details class="sol"><summary>Rechenweg</summary><p>${g.weg||""}</p></details>`;
+  if(r.tipps&&r.tipps.length)hintButton($("[data-h]",box),$("ol.hints",box),r.tipps,()=>{const d=$("details.sol",box);d.open=true});
+  g.felder.forEach((f,i)=>{const d=document.createElement("div");d.className="field";d.innerHTML=`<label for="${pre+i}">${f.l}</label><input class="num" id="${pre+i}" inputmode="decimal" autocomplete="off"><span class="unit">${f.u||""}</span>`;$(".fields",box).appendChild(d)});
+  $("[data-c]",box).addEventListener("click",()=>{let ok=0;g.felder.forEach((f,i)=>{const inp=document.getElementById(pre+i),v=parseNum(inp.value),t=f.tol!=null?f.tol:(f.d>0?0.011:0.5),good=!isNaN(v)&&Math.abs(v-f.a)<=t;inp.classList.toggle("ok",good);inp.classList.toggle("no",!good);if(good)ok++});
+    const all=ok===g.felder.length,fb=$(".fb",box);fb.className="fb "+(all?"ok":"no");fb.textContent=all?"Alles richtig.":`${ok} von ${g.felder.length} richtig.`;if(first){first=false;logRes("calc:"+id,"Rechenaufgabe: "+r.titel,r.thema,all);opts.onFirst&&opts.onFirst(all)}});
+  if(opts.next)$("[data-w]",box).addEventListener("click",opts.next);else $("[data-n]",box).addEventListener("click",()=>buildCalc(box,id,opts))}
+if((KURS.rechnen||[]).length)KURS.rechnen.forEach(r=>{const p=document.createElement("div");p.className="panel trainer tc-"+r.thema;$("#calc").appendChild(p);buildCalc(p,r.id)});else $("#calcHead").hidden=true;
+
+/* Gemischtes Training */
+let mix=null;
+function mixStart(){const pool=[];(KURS.zuordnungen||[]).forEach(z=>z.items.forEach(it=>pool.push({type:"c",it,o:z.optionen,a:z.thema,p:z.id+":"})));
+  const mcs=(KURS.mc||[]).map(m=>{const idx=shuffle(m.antworten.map((_,i)=>i));return {type:"c",it:{t:m.frage,a:"0",e:m.erklaerung||("Richtig ist: "+m.antworten[0])},o:idx.map(i=>({k:String(i),l:m.antworten[i]})),a:m.thema,p:"mc:"}});
+  const cs=(KURS.rechnen||[]).map(r=>({type:"r",k:r.id}));const nr=Math.min(cs.length,4);
+  mix={q:shuffle([...shuffle(cs).slice(0,nr),...shuffle([...pool,...mcs]).slice(0,10-nr)]),i:0,right:0,done:0};mixRender()}
+function mixUpd(){$("#mixScore").textContent=mix?`${mix.right} / ${mix.done} richtig · Aufgabe ${Math.min(mix.i+1,mix.q.length)} von ${mix.q.length}`:""}
+function mixRender(){const box=$("#mixBox");if(mix.i>=mix.q.length){box.innerHTML=`<div class="q">Runde fertig: ${mix.right} von ${mix.q.length} richtig.</div>`;mixUpd();return}
+  const t=mix.q[mix.i],next=()=>{mix.i++;mixRender()};let counted=false;const count=ok=>{if(counted)return;counted=true;mix.done++;if(ok)mix.right++;mixUpd()};box.innerHTML="";const w=document.createElement("div");w.className="stack";box.appendChild(w);
+  if(t.type==="c"){const q=document.createElement("div");w.appendChild(q);choiceItem(q,t.it,t.o,t.a,t.p,count);const b=document.createElement("button");b.className="btn ghost";b.textContent="Weiter";b.addEventListener("click",()=>{if(counted)next()});w.appendChild(b)}
+  else buildCalc(w,t.k,{onFirst:count,next:()=>{if(counted)next()}});mixUpd()}
+$("#mixStart").addEventListener("click",mixStart);$("#mixBox").innerHTML='<p class="note">Starte eine Runde mit dem Knopf unten.</p>';
+
+/* Karteikarten (Leitner) */
+const FC=KURS.karten||[];const GAP=[0,1,2,3,4];
+const fcFresh=()=>({round:1,c:FC.map(()=>({b:1,n:1})),q:null});
+let fc=store.get("fc",null);if(!fc||!Array.isArray(fc.c)||fc.c.length!==FC.length)fc=fcFresh();
+const fcDue=()=>shuffle(FC.map((_,i)=>i).filter(i=>fc.c[i].n<=fc.round)).sort((a,b)=>fc.c[a].b-fc.c[b].b);
+if(!Array.isArray(fc.q))fc.q=fcDue();
+function fcDraw(){const el=$("#flash");el.classList.remove("flip");$("#fcBoxes").innerHTML=[1,2,3,4].map(b=>`<span class="chip${b===4?" ok":""}">Fach ${b}: ${fc.c.filter(c=>c.b===b).length}</span>`).join("");
+  const done=!fc.q.length;$("#fcKnow").hidden=done;$("#fcAgain").hidden=done;$("#fcRound").hidden=!done;
+  if(done){$("#fcCat").textContent="Runde "+fc.round;$("#fcFront").textContent=FC.length?"Runde geschafft!":"Keine Karten";$("#fcBack").textContent="Die nächste Runde am besten später oder morgen.";$("#fcCount").textContent="Runde "+fc.round+" fertig";store.set("fc",fc);return}
+  const c=FC[fc.q[0]];el.className="flash tc-"+c.thema;$("#fcCat").textContent=thName(c.thema)+" · Fach "+fc.c[fc.q[0]].b;$("#fcFront").textContent=c.vorne;$("#fcBack").textContent=c.hinten;$("#fcCount").textContent="Runde "+fc.round+" · noch "+fc.q.length+" Karten";store.set("fc",fc)}
+$("#flash").addEventListener("click",()=>$("#flash").classList.toggle("flip"));
+$("#flash").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();$("#flash").classList.toggle("flip")}});
+$("#fcKnow").addEventListener("click",()=>{if(!fc.q.length)return;const i=fc.q.shift(),c=fc.c[i];c.b=Math.min(c.b+1,4);c.n=fc.round+GAP[c.b];logRes("fc:"+FC[i].vorne,FC[i].vorne+" (Karteikarte)",FC[i].thema,true);fcDraw()});
+$("#fcAgain").addEventListener("click",()=>{if(!fc.q.length)return;const i=fc.q.shift(),c=fc.c[i];c.b=1;c.n=fc.round+1;fc.q.push(i);logRes("fc:"+FC[i].vorne,FC[i].vorne+" (Karteikarte)",FC[i].thema,false);fcDraw()});
+$("#fcRound").addEventListener("click",()=>{let k=0;do{fc.round++;fc.q=fcDue();k++}while(!fc.q.length&&k<6);fcDraw()});
+$("#fcReset").addEventListener("click",()=>{fc=fcFresh();fc.q=fcDue();fcDraw()});
+fcDraw();
+
+/* Uhr */
+const KL=KURS.klausur||{};const MIN=KL.minuten||90;let tLeft=MIN*60,tRun=null;
+function tShow(){$("#tm").textContent=String(Math.floor(tLeft/60)).padStart(2,"0")+":"+String(tLeft%60).padStart(2,"0")}
+function tStart(){if(tRun)return;$("#tmStart").textContent="Uhr anhalten";tRun=setInterval(()=>{if(tLeft>0){tLeft--;tShow()}else{clearInterval(tRun);tRun=null;$("#tm").textContent="Zeit um";$("#tmStart").textContent="Uhr starten"}},1000)}
+function tStop(){clearInterval(tRun);tRun=null;$("#tmStart").textContent="Uhr weiterlaufen lassen"}
+function tReset(){clearInterval(tRun);tRun=null;tLeft=MIN*60;tShow();$("#tmStart").textContent="Uhr starten"}
+$("#tmStart").addEventListener("click",()=>{if(tRun)tStop();else tStart()});$("#tmReset").addEventListener("click",tReset);tShow();
+
+/* Klausur-Simulator: Bausteine in prüfbare Teile übersetzen */
+const NOTEN=KL.notenschluessel||[[92,"1"],[81,"2"],[67,"3"],[50,"4"],[30,"5"],[0,"6"]];
+const note=p=>NOTEN.find(n=>p>=n[0])[1];
+const MCI={};(KURS.mc||[]).forEach(m=>MCI[m.id]=m);const TXI={};(KURS.texte||[]).forEach(t=>TXI[t.id]=t);const ZI={};(KURS.zuordnungen||[]).forEach(z=>ZI[z.id]=z);
+function mcPart(id,pts,fest){const m=MCI[id];const idx=fest?m.antworten.map((_,i)=>i):shuffle(m.antworten.map((_,i)=>i));return {type:"mc",key:"mc:"+id,label:m.frage,opts:idx.map(i=>m.antworten[i]),ans:idx.indexOf(0),pts,area:m.thema}}
+function txtPart(id){const t=TXI[id];return {type:"text",label:t.frage,pts:t.punkte,model:t.muster,area:t.thema}}
+function teilZuParts(tl,thema){const out=[];
+ if(tl.typ==="text")out.push(txtPart(tl.id));
+ else if(tl.typ==="mc")shuffle(tl.ids).slice(0,tl.anzahl||tl.ids.length).forEach(id=>out.push(mcPart(id,tl.punkte||2,tl.fest)));
+ else if(tl.typ==="zuordnung"){const z=ZI[tl.set];const opt=tl.optionen||z.optionen;const rows=shuffle(z.items).slice(0,tl.anzahl||z.items.length).map(it=>({t:it.t,a:tl.abbildung?tl.abbildung[it.a]:it.a,key:z.id+":"+it.t}));
+  out.push({type:"cls",head:tl.kopf||"Aussage",rows,opts:opt,each:tl.punkte||1,pts:rows.length*(tl.punkte||1),area:thema})}
+ else if(tl.typ==="rechnen"){const r=RG[tl.id],g=r.erzeuge();const idx=tl.felder||g.felder.map((_,i)=>i);
+  out.push({type:"info",html:g.frage,weg:g.weg});idx.forEach(i=>{const f=g.felder[i];out.push({type:"num",key:"calc:"+tl.id+":"+f.l,label:f.l,ans:f.a,pts:Array.isArray(tl.punkte)?tl.punkte[i]:(tl.punkte||1),unit:f.u,tol:f.tol!=null?f.tol:(f.d>0?0.011:0.5),area:thema})})}
+ else if(tl.typ==="zahl")out.push({type:"num",key:"orig:"+tl.label,label:tl.label,ans:tl.antwort,pts:tl.punkte||1,unit:tl.einheit||"",tol:tl.toleranz!=null?tl.toleranz:0.5,area:thema});
+ else if(tl.typ==="tabelle")out.push({type:"cls",head:tl.kopf||"Aussage",rows:tl.zeilen.map(z=>({t:z[0],a:z[1],key:"orig:"+z[0]})),opts:tl.optionen,each:tl.punkte||1,pts:tl.zeilen.length*(tl.punkte||1),area:thema});
+ else if(tl.typ==="auswahl")out.push({type:"mc",key:"orig:"+tl.frage,label:tl.frage,opts:tl.antworten.slice(),ans:tl.richtig||0,pts:tl.punkte||2,area:thema});
+ return out}
+function baueAufgabe(b){const parts=b.teile.flatMap(tl=>teilZuParts(tl,b.thema));const intro=(b.einleitung||"")+parts.filter(p=>p.type==="info").map(p=>`<p>${p.html}</p>`).join("");
+  const weg=b.loesung||parts.filter(p=>p.type==="info").map(p=>p.weg).filter(Boolean).join("<br>");return {t:b.titel,area:b.thema,intro,sol:weg,parts:parts.filter(p=>p.type!=="info")}}
+function makeExam(){const by={};(KL.bausteine||[]).forEach(b=>(by[b.thema]=by[b.thema]||[]).push(b));
+  const tasks=KURS.themen.filter(t=>by[t.id]).map(t=>baueAufgabe(pick(by[t.id])));
+  const rest=shuffle((KL.bausteine||[]).filter(b=>!tasks.some(t=>t.t===b.titel)));const ziel=KL.mindestAufgaben||Math.min(6,(KL.bausteine||[]).length);
+  while(tasks.length<ziel&&rest.length)tasks.push(baueAufgabe(rest.shift()));
+  tasks.forEach((t,i)=>t.t=`Aufgabe ${i+1} · ${t.t}`);return {title:"Neue Übungsklausur",tasks}}
+function makeOriginal(){const o=KL.original;return {title:o.titel,tasks:o.aufgaben.map(a=>({...baueAufgabe({...a,teile:a.teile.map(tl=>tl.typ==="mc"?{...tl,fest:true}:tl)}),t:a.titel}))}}
+let exam=null;
+function exPartHtml(ti,pi,p){const id=`ex_${ti}_${pi}`;
+ if(p.type==="num")return `<div class="field"><label for="${id}">${p.label} <span class="pts">(${p.pts} P.)</span></label><input class="num" id="${id}" inputmode="decimal" autocomplete="off"><span class="unit">${p.unit||""}</span></div>`;
+ if(p.type==="mc")return `<fieldset class="mc" id="${id}"><legend>${p.label} <span class="pts">(${p.pts} P.)</span></legend>${p.opts.map((o,oi)=>`<label class="mco"><input type="radio" name="${id}" value="${oi}"><span>${oi+1}. ${o}</span></label>`).join("")}</fieldset>`;
+ if(p.type==="cls")return `<div class="tbl"><table><tr><th>${p.head}</th><th>Antwort</th></tr>${p.rows.map((r,ri)=>`<tr><td>${r.t}<div class="corr" id="${id}_${ri}c"></div></td><td><select class="sel" id="${id}_${ri}"><option value="">— wählen —</option>${p.opts.map(o=>`<option value="${o.k}">${o.l}</option>`).join("")}</select></td></tr>`).join("")}</table></div><p class="pts">je richtige Zeile ${p.each} P. · zusammen ${p.pts} P.</p>`;
+ return `<div class="stack"><label for="${id}"><b>${p.label}</b> <span class="pts">(${p.pts} P.)</span></label><textarea class="ta" id="${id}" rows="5" placeholder="Deine Antwort"></textarea><div class="selfeval" id="${id}_se" hidden></div></div>`}
+function startExam(e){exam=e;exam.done=false;exam.max=e.tasks.reduce((s,t)=>s+t.parts.reduce((a,p)=>a+p.pts,0),0);
+ $("#exam").innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between"><h3>${e.title}</h3><span class="score">${exam.max} Punkte · ${MIN} Minuten</span></div><p class="note">Die Uhr läuft. Nebenrechnungen auf Papier. Zum Schluss ganz unten „Abgeben“.</p></div>`+
+  e.tasks.map((t,ti)=>`<div class="panel ex-task tc-${t.area}"><div class="head"><h3>${t.t}</h3><span class="pts">${t.parts.reduce((a,p)=>a+p.pts,0)} P.</span></div>${t.intro?`<div class="stack">${t.intro}</div>`:""}<div class="stack">${t.parts.map((p,pi)=>exPartHtml(ti,pi,p)).join("")}</div><details class="sol" id="exsol_${ti}" hidden><summary>Lösung</summary><p>${t.sol||""}</p></details></div>`).join("")+
+  `<div class="row"><button class="btn" id="exSubmit">Abgeben und auswerten</button><button class="btn ghost" id="exCancel">Abbrechen</button></div><div id="exResult"></div>`;
+ $("#exSubmit").addEventListener("click",gradeExam);$("#exCancel").addEventListener("click",()=>{exam=null;$("#exam").innerHTML="";tReset()});tReset();tStart();$("#exam").scrollIntoView({behavior:"smooth",block:"start"})}
+function gradeExam(){if(!exam||exam.done)return;exam.done=true;tStop();let auto=0;
+ exam.tasks.forEach((t,ti)=>{t.parts.forEach((p,pi)=>{const id=`ex_${ti}_${pi}`;
+  if(p.type==="num"){const inp=document.getElementById(id),v=parseNum(inp.value),ok=!isNaN(v)&&Math.abs(v-p.ans)<=p.tol;inp.classList.add(ok?"ok":"no");inp.disabled=true;if(ok)auto+=p.pts;
+   if(!ok)inp.closest(".field").insertAdjacentHTML("afterend",`<div class="corr">Richtig: ${fmt(p.ans,Math.abs(p.ans%1)>1e-9||p.unit==="%"?2:0)} ${p.unit||""}</div>`);logRes(p.key,p.label,p.area,ok)}
+  else if(p.type==="mc"){const fs=document.getElementById(id),sel=$("input:checked",fs),ok=!!sel&&+sel.value===p.ans;if(ok)auto+=p.pts;$$("label.mco",fs).forEach((l,li)=>{if(li===p.ans)l.classList.add("right");else if(sel&&+sel.value===li)l.classList.add("wrong")});$$("input",fs).forEach(i=>i.disabled=true);logRes(p.key,p.label,p.area,ok)}
+  else if(p.type==="cls")p.rows.forEach((r,ri)=>{const s=document.getElementById(id+"_"+ri),ok=s.value===r.a;s.classList.add(ok?"ok":"no");s.disabled=true;if(ok)auto+=p.each;if(!ok)document.getElementById(id+"_"+ri+"c").textContent="Richtig: "+p.opts.find(o=>o.k===r.a).l;logRes(r.key,r.t,p.area,ok)});
+  else{document.getElementById(id).disabled=true;const se=document.getElementById(id+"_se");se.hidden=false;se.innerHTML=`<b>Musterlösung</b>${p.model}<label>Deine Punkte (ehrlich bewerten): <select class="sel" id="${id}_pts"><option value="0">0</option>${Array.from({length:p.pts},(_,k)=>`<option value="${k+1}">${k+1}</option>`).join("")}</select> von ${p.pts}</label>`;document.getElementById(id+"_pts").addEventListener("change",exTotal)}});
+  if(t.sol)document.getElementById("exsol_"+ti).hidden=false});
+ exam.auto=auto;$("#exSubmit").disabled=true;$("#exCancel").textContent="Schließen";exTotal();$("#exResult").scrollIntoView({behavior:"smooth",block:"center"})}
+function exTotal(){let self=0;$$('select[id$="_pts"]',$("#exam")).forEach(s=>self+=+s.value);const pts=exam.auto+self,p=Math.round(pts*1000/exam.max)/10;
+ $("#exResult").innerHTML=`<div class="ex-result"><div><div class="eyebrow">Ergebnis</div><b class="n">${fmt(pts)} / ${exam.max} Punkte</b><div>${fmt(p,1)} % · Note ${note(p)}</div><small>davon ${fmt(exam.auto)} automatisch, ${fmt(self)} selbst bewertet</small></div><button class="btn" id="exAgain">Neue Übungsklausur</button></div>`;$("#exAgain").addEventListener("click",()=>startExam(makeExam()))}
+$("#exHinweis").textContent=KL.hinweis||"";
+if(KL.original){$("#exOrigTitel").textContent=KL.original.titel;$("#exOrigText").textContent=KL.original.text||"";$("#exOrig").addEventListener("click",()=>startExam(makeOriginal()))}else $("#exOrigBox").hidden=true;
+if((KL.bausteine||[]).length)$("#exNew").addEventListener("click",()=>startExam(makeExam()));else $("#exNew").disabled=true;
+if(KURS.anhangHtml)$("#kAnhang").innerHTML=KURS.anhangHtml;
+
+show((location.hash||"").slice(1)||store.get("view","start"));
+})();
+</script>
+</body></html>
